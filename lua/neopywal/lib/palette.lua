@@ -345,7 +345,7 @@ function M.get(theme_style, minimal_palette, extra_colors)
 
         -- Special:
         special = C.color5, -- (preferred) any special symbol.
-        secialchar = C.color5, -- special character in a constant.
+        specialchar = C.color5, -- special character in a constant.
         tag = U.blend(C.color1, C.color3, 0.5), -- you can use CTRL-] on this.
         delimiter = C.foreground, -- character that needs attention.
         specialcomment = C.color8, -- special things inside a comment.

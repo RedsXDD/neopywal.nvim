@@ -43,7 +43,7 @@ function M.get()
 
         -- Special:
         Special = { fg = C.special }, -- (preferred) any special symbol
-        SecialChar = { fg = C.specialchar }, -- special character in a constant
+        SpecialChar = { fg = C.specialchar }, -- special character in a constant
         Tag = { fg = C.tag }, -- you can use CTRL-] on this
         Delimiter = { fg = C.delimiter }, -- character that needs attention
         SpecialComment = { fg = C.specialcomment, styles = { "italic" } }, -- special things inside a comment
