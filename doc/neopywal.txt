@@ -1,5 +1,5 @@
 *neopywal.txt*                                         (Neo)pywal for (Neo)vim
-                            For nvim >= 0.8.0    Last change: 2026 November 10
+                            For nvim >= 0.8.0    Last change: 2026 December 10
 
 ==============================================================================
 Table of Contents                                 *neopywal-table-of-contents*
@@ -332,7 +332,7 @@ with Neopywal in the following section
 ENJOY                                                         *neopywal-enjoy*
 
 Neopywal is a solo developed hobby project, however if you do like this work
-you can give this project a star Andif you really like the project and would
+you can give this project a star And if you really like the project and would
 like to help it grow, you can always send a PR modifying any part of the source
 code to your heart’s content, any contributions are welcomed and are greatly
 appreciated ;D

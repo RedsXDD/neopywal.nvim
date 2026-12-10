@@ -20,6 +20,7 @@ neopywal-plugins.txt	neopywal-plugins.txt	/*neopywal-plugins.txt*
 neopywal-table-of-contents	neopywal.txt	/*neopywal-table-of-contents*
 neopywal-usage	neopywal.txt	/*neopywal-usage*
 neopywal-utils-manipulation-functions	neopywal-utils.txt	/*neopywal-utils-manipulation-functions*
+neopywal-utils-manipulation-functions-blacken-and-brighten	neopywal-utils.txt	/*neopywal-utils-manipulation-functions-blacken-and-brighten*
 neopywal-utils-manipulation-functions-blend	neopywal-utils.txt	/*neopywal-utils-manipulation-functions-blend*
 neopywal-utils-manipulation-functions-darken-and-lighten	neopywal-utils.txt	/*neopywal-utils-manipulation-functions-darken-and-lighten*
 neopywal-utils-manipulation-functions-invert	neopywal-utils.txt	/*neopywal-utils-manipulation-functions-invert*

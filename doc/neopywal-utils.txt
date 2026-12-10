@@ -1,5 +1,5 @@
 *neopywal-utils.txt*                                            Neopywal Utils
-                            For nvim >= 0.8.0    Last change: 2026 November 10
+                            For nvim >= 0.8.0    Last change: 2026 December 10
 
 ==============================================================================
 1. Manipulation Functions              *neopywal-utils-manipulation-functions*
@@ -77,7 +77,7 @@ second parameter".
 <
 
 
-BLACKEN AND BRIGHTEN*neopywal-utils-manipulation-functions-blacken-and-brighten*
+BLACKEN AND BRIGHTEN *neopywal-utils-manipulation-functions-blacken-and-brighten*
 
 The `blacken()` and the `brighten()` functions are similar to the `darken()`
 and `lighten()` functions. However they work in completely different ways.
