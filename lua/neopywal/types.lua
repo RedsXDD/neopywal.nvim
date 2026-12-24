@@ -229,8 +229,9 @@
 
 ---@class Neopywal.lib.palette.palette_metadata-fields
 ---@field filepath? string
----@field is_requireable? boolean
 ---@field file_exists? boolean
+---@field is_requireable? boolean
+---@field is_hellwal? boolean
 -- }}}
 ---@class Neopywal.lib.mapper{{{
 ---@field get fun(theme_style?: NeopywalAlias.theme_styles): Neopywal.lib.mapper.get
