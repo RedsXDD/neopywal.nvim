@@ -39,6 +39,12 @@
 
 ## 📦 Installation
 
+With Neovim 0.12's `vim.pack`
+
+```lua
+vim.pack.add({ { src = "https://github.com/RedsXDD/neopywal.nvim", name = "neopywal" } })
+```
+
 [lazy.nvim](https://github.com/folke/lazy.nvim)
 
 ```lua
