@@ -85,6 +85,7 @@ jobs:
           pandoc: ${{ matrix.docs.module }}
           vimdoc: ${{ matrix.docs.section }}
           description: ${{ matrix.docs.desc }}
+      - run: sed -i 's/\*${{ matrix.docs.section }}.txt\*/\*${{ matrix.docs.section }}\*/g' ./doc/${{ matrix.docs.output_module }}
       - name: Upload vimdoc artifact (./doc/${{ matrix.docs.output_module }})
         uses: actions/upload-artifact@v7
         with:
@@ -115,6 +116,7 @@ jobs:
           pandoc: "README.md"
           version: "nvim >= 0.8.0"
           description: "(Neo)pywal for (Neo)vim"
+      - run: sed -i 's/\*neopywal.txt\*/\*neopywal\*/g' ./doc/neopywal.txt
       - name: Setup Neovim
         uses: rhysd/action-setup-vim@v1
         with:
