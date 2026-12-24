@@ -1,5 +1,5 @@
 *neopywal-colors.txt*                                          Neopywal Colors
-                            For nvim >= 0.8.0    Last change: 2026 December 10
+                            For nvim >= 0.8.0    Last change: 2026 December 24
 
 Neopywal has a dedicated option for customizing colors within the `setup()`
 function. It is called `custom_colors` and it gives ability to create, modify
@@ -142,9 +142,9 @@ The `get_colors()` takes three optional parameters, `theme_style`,
 
 >lua
     ---@return NeopywalPalette
-    ---@param theme_style ThemeStyles?
-    ---@param minimal_palette boolean?
-    ---@param extra_colors CustomColorsOption | fun(C: table<ValidColors[]>?): { [string]: string }?
+    ---@param theme_style? ThemeStyles
+    ---@param minimal_palette? boolean
+    ---@param extra_colors? Neopywal.lib.config.options.custom_colors | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: string }
     local C = require("neopywal").get_colors(theme_style?, minimal_palette?, extra_colors?)
 <
 
