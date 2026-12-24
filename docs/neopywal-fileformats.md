@@ -1,6 +1,7 @@
 # 🎨 Fileformats
 
-Neopywal provides theme support for extra syntax highlighting groups that are not dependent on treesitter. This is useful for users that don't have treesitter installed but still want a somewhat decent looking syntax highlighting.
+Neopywal provides theme support for extra syntax highlighting groups that are not dependent on treesitter.
+This is useful for users that don't have treesitter installed but still want a somewhat decent looking syntax highlighting.
 
 Some fileformats are enabled by default, you can control this behaviour with the `default_fileformats` option.
 
