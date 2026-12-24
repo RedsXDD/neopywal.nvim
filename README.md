@@ -25,7 +25,7 @@
 - Support for dark and light themes.
 - Importable and customizable [color palette](./docs/neopywal-palettes.md).
 - Fail safe fallback theme if required palette files can't be loaded.
-- Supports [Pywal](https://github.com/dylanaraps/pywal), [Wallust](https://codeberg.org/explosion-mental/wallust), and [Hellwal](https://github.com/danihek/hellwal) (requires installing Hellwal's [`colors.vim` template](https://github.com/danihek/hellwal/blob/main/templates/colors.vim); see the [palette guide](./docs/neopywal-palettes.md#hellwal)).
+- Supports [Pywal](https://github.com/dylanaraps/pywal), [Wallust](https://codeberg.org/explosion-mental/wallust), [Matugen](https://github.com/InioX/matugen), and [Hellwal](https://github.com/danihek/hellwal).
 - Automatic reloading of colorscheme with Pywal theme changes.
 - Support for LSP, treesitter and [a bunch of plugins](./docs/neopywal-plugins.md).
 - Enhanced syntax highlighting for [fileformats](./docs/neopywal-fileformats.md) (without treesitter).
@@ -194,6 +194,8 @@ There are a few things to note:
 - [Dylanaraps](https://github/dylanaraps) (For creating pywal itself).
 - [Eylles](https://github.com/eylles) (For maintaining [Pywal16](https://github.com/eylles/pywal16), a fork of Pywal that can generate 16 colors instead of 8).
 - [Explosion Mental](https://codeberg.org/explosion-mental) (For creating/maintaining [Wallust](https://codeberg.org/explosion-mental/wallust), a modern replacement for Pywal written in Rust).
+- [Iniox](https://github.com/InioX) (For creating/maintaining [Matugen](https://github.com/InioX/matugen), a material you based colorscheme generator.
+- [Danihek](https://github.com/danihek) (For creating/maintaining [Hellwal](https://github.com/danihek/hellwal), a Pywal-like palette generator written in C++.
 
 <!-- }}} -->
 <!-- Notes {{{ -->

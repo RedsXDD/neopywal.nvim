@@ -189,53 +189,70 @@ describe("palette", function()
     --: }}}
     --: setup works with use_palette set as 'wal' {{{
     it("setup works with use_palette set as 'wal'", function()
-        local expectedcheme_file = cache_dir .. "/wal/colors-wal.vim"
+        local expected_scheme_file = cache_dir .. "/wal/colors-wal.vim"
         if path_sep == "\\" then
-            expectedcheme_file = expectedcheme_file:gsub("/", "\\")
+            expected_scheme_file = expected_scheme_file:gsub("/", "\\")
         end
 
         Palette.setup({
             use_palette = "wal",
         })
 
-        assert.equals(Palette.options.use_palette.dark, expectedcheme_file)
-        assert.equals(Palette.options.use_palette.light, expectedcheme_file)
+        assert.equals(Palette.options.use_palette.dark, expected_scheme_file)
+        assert.equals(Palette.options.use_palette.light, expected_scheme_file)
     end)
     --: }}}
     --: setup works with use_palette set as 'pywal' {{{
     it("setup works with use_palette set as 'pywal'", function()
-        local expectedcheme_file = cache_dir .. "/wal/colors-wal.vim"
+        local expected_scheme_file = cache_dir .. "/wal/colors-wal.vim"
         if path_sep == "\\" then
-            expectedcheme_file = expectedcheme_file:gsub("/", "\\")
+            expected_scheme_file = expected_scheme_file:gsub("/", "\\")
         end
 
         Palette.setup({
             use_palette = "pywal",
         })
 
-        assert.equals(Palette.options.use_palette.dark, expectedcheme_file)
-        assert.equals(Palette.options.use_palette.light, expectedcheme_file)
+        assert.equals(Palette.options.use_palette.dark, expected_scheme_file)
+        assert.equals(Palette.options.use_palette.light, expected_scheme_file)
     end)
     --: }}}
     --: setup works with use_palette set as 'wallust' {{{
     it("setup works with use_palette set as 'wallust'", function()
-        local expectedcheme_file = cache_dir .. "/wallust/colors_neopywal.vim"
+        local expected_scheme_file = cache_dir .. "/wallust/colors_neopywal.vim"
         if path_sep == "\\" then
-            expectedcheme_file = expectedcheme_file:gsub("/", "\\")
+            expected_scheme_file = expected_scheme_file:gsub("/", "\\")
         end
 
         Palette.setup({
             use_palette = "wallust",
         })
 
-        assert.equals(Palette.options.use_palette.dark, expectedcheme_file)
-        assert.equals(Palette.options.use_palette.light, expectedcheme_file)
+        assert.equals(Palette.options.use_palette.dark, expected_scheme_file)
+        assert.equals(Palette.options.use_palette.light, expected_scheme_file)
+    end)
+    --: }}}
+    --: setup works with use_palette set as 'matugen' {{{
+    it("setup works with use_palette set as 'matugen'", function()
+        local expected_scheme_file = cache_dir .. "/matugen/colors.vim"
+        if path_sep == "\\" then
+            expected_scheme_file = expected_scheme_file:gsub("/", "\\")
+        end
+
+        Palette.setup({
+            use_palette = "matugen",
+        })
+
+        assert.equals(Palette.options.use_palette.dark, expected_scheme_file)
+        assert.equals(Palette.options.use_palette.light, expected_scheme_file)
     end)
     --: }}}
     --: setup works with use_palette set as 'hellwal' {{{
     it("setup works with use_palette set as 'hellwal'", function()
         local expected_scheme_file = cache_dir .. "/hellwal/colors.vim"
-        if path_sep == "\\" then expected_scheme_file = expected_scheme_file:gsub("/", "\\") end
+        if path_sep == "\\" then
+            expected_scheme_file = expected_scheme_file:gsub("/", "\\")
+        end
 
         Palette.setup({ use_palette = "hellwal" })
 

@@ -189,6 +189,7 @@ function M.setup(config)
         pywal = cache_dir .. "/wal/colors-wal.vim",
         wallust = cache_dir .. "/wallust/colors_neopywal.vim",
         hellwal = cache_dir .. "/hellwal/colors.vim",
+        matugen = cache_dir .. "/matugen/colors.vim",
     }
 
     -- List of supported builting palettes.
