@@ -1,4 +1,4 @@
-*neopywal-colors.txt*                                          Neopywal Colors
+*neopywal-colors*                                          Neopywal Colors
                             For nvim >= 0.8.0    Last change: 2026 December 24
 
 Neopywal has a dedicated option for customizing colors within the `setup()`

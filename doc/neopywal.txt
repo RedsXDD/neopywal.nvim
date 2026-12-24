@@ -1,4 +1,4 @@
-*neopywal.txt*                                         (Neo)pywal for (Neo)vim
+*neopywal*                                         (Neo)pywal for (Neo)vim
                             For nvim >= 0.8.0    Last change: 2026 December 24
 
 ==============================================================================
@@ -30,6 +30,12 @@ FEATURES                                                   *neopywal-features*
 
 
 INSTALLATION                                           *neopywal-installation*
+
+With Neovim 0.12’s `vim.pack`
+
+>lua
+    vim.pack.add({ { src = "https://github.com/RedsXDD/neopywal.nvim", name = "neopywal" } })
+<
 
 lazy.nvim <https://github.com/folke/lazy.nvim>
 

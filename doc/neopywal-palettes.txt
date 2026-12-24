@@ -1,4 +1,4 @@
-*neopywal-palettes.txt*                                      Neopywal Palettes
+*neopywal-palettes*                                      Neopywal Palettes
                             For nvim >= 0.8.0    Last change: 2026 December 24
 
 The `use_palette` is the gateway to all of Neopywal’s palette configuration,

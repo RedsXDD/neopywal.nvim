@@ -1,4 +1,4 @@
-*neopywal-configuration.txt*                            Neopywal Configuration
+*neopywal-configuration*                            Neopywal Configuration
                             For nvim >= 0.8.0    Last change: 2026 December 24
 
 Here’s the default configuration for Neopywal, note that there’s no need to

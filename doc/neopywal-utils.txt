@@ -1,4 +1,4 @@
-*neopywal-utils.txt*                                            Neopywal Utils
+*neopywal-utils*                                            Neopywal Utils
                             For nvim >= 0.8.0    Last change: 2026 December 24
 
 ==============================================================================

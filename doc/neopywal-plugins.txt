@@ -1,4 +1,4 @@
-*neopywal-plugins.txt*                                        Neopywal Plugins
+*neopywal-plugins*                                        Neopywal Plugins
                             For nvim >= 0.8.0    Last change: 2026 December 24
 
 Neopywal provides theme support for other plugins in the Vim/Neovim ecosystem.
