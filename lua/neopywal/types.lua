@@ -34,7 +34,7 @@
 ---| "nocombine"
 ---| "NONE"
 
----@alias NeopywalAlias.valid_colors --
+---@alias NeopywalAlias.valid_colors
 ---| "background"
 ---| "foreground"
 ---| "cursor"
