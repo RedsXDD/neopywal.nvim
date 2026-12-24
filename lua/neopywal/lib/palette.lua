@@ -1,5 +1,6 @@
 ---@class Neopywal.lib.palette
 local M = {}
+local is_kitty = vim.env.KITTY_WINDOW_ID and true or false
 local path_sep = jit and (jit.os == "Windows" and "\\" or "/")
     or package.config:sub(1, 1)
 
@@ -140,7 +141,38 @@ Below is the error message that we captured:
         ret[var] = string.lower(ret[var])
     end
 
-    return ret
+    --[[
+	    Kitty makes Neovim transparent if its own terminal background matches Neovim,
+	    so we need to adjust the color channels to make sure people don't suddenly
+	    have a transparent background if they haven't specified it.
+
+	    Unfortunately, this currently means all users on Kitty will have all their
+	    palette colors slightly offset.
+
+	    REF: https://github.com/kovidgoyal/kitty/issues/2917
+        REF: https://github.com/catppuccin/nvim/blob/main/lua/catppuccin/palettes/init.lua
+	--]]
+    ---@param color NeopywalAlias.valid_colors
+    local function fix_kitty_color(color)
+        local hex = ret[color] or nil
+        if not hex then return "" end
+
+        -- Slightly increase or decrease brightness of the blue channel
+        local red_green_string = hex:sub(1, 5)
+        local blue_value = tonumber(hex:sub(6, 7), 16)
+        if blue_value then
+            blue_value = blue_value == 255 and blue_value - 1 or blue_value + 1
+            ret[color] = string.format("%s%.2x", red_green_string, blue_value)
+        end
+    end
+
+    if is_kitty then
+        for _, color in pairs({ "background", "foreground" }) do
+            fix_kitty_color(color)
+        end
+    end
+
+    return ret --[[@as Neopywal.minimal_palette]]
 end
 
 M.did_setup = false
