@@ -3,15 +3,16 @@ local cwd = vim.uv.cwd()
 local root = "/tmp/neopywal_hyperfine"
 local colorscheme = os.getenv("COLORSCHEME") or "neopywal"
 
-if vim.loader then vim.loader.enable() end
+if vim.loader ~= nil then vim.loader.enable() end
 if vim.fn.isdirectory(root) == 0 then vim.fn.mkdir(root, "p") end
 
 for _, name in ipairs({ "config", "data", "state", "cache" }) do
     vim.env[("XDG_%s_HOME"):format(name:upper())] = root .. "/" .. name
 end
 
+vim.uv = vim.uv or vim.loop
 local lazypath = root .. "/plugins/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
     vim.fn.system({
         "git",
         "clone",
@@ -41,7 +42,10 @@ lazy.setup({
 }, {
     root = root .. "/plugins",
     dev = {
-        path = debug.getinfo(1).source:sub(2, -21),
+        path = (function()
+            local info = debug.getinfo(1)
+            if info ~= nil then return info.source:sub(2, -21) end
+        end)(),
     },
     checker = {
         enabled = false,
