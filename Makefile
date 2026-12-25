@@ -9,8 +9,8 @@ BENCH_LAZY_PATH := $(BENCH_ROOT_PLUGINS)/lazy.nvim
 BENCH_TARGETS := $(BENCH_THEMES:%=bench-%)
 
 PANVIMDOC_DIR := /tmp/neopywal_panvimdoc
-MD_FILES := $(shell find ./docs -type f -name '*.md' 2>/dev/null)
-TXT_FILES := $(patsubst %.md,./doc/%.txt,$(notdir $(MD_FILES)))
+DOCS_MD_FILES := $(shell find ./docs -type f -name '*.md' 2>/dev/null)
+DOCS_TXT_FILES := $(patsubst %.md,./doc/%.txt,$(notdir $(DOCS_MD_FILES)))
 
 PHONY += clean
 clean:
@@ -56,7 +56,7 @@ $(BENCH_TARGETS): bench-setup
 		"nvim --headless +qa -u $(CURDIR)/tests/hyperfine.lua"
 
 PHONY += docs
-docs: ./doc/neopywal.txt $(TXT_FILES)
+docs: ./doc/neopywal.txt $(DOCS_TXT_FILES)
 	@echo "Generating helptags ..."
 	@nvim --headless \
 		-c 'helptags ./doc' \
@@ -108,6 +108,6 @@ PHONY += ./doc/$(notdir $(basename $(1))).txt
 	sed "s/\*$$$${section}.txt\*/\*$$$${section}\*/g" $$@ > $$@.tmp; \
 	mv -vf $$@.tmp $$@
 endef
-$(foreach f,$(MD_FILES),$(eval $(call make-doc-rule,$(f))))
+$(foreach f,$(DOCS_MD_FILES),$(eval $(call make-doc-rule,$(f))))
 
 .PHONY: $(PHONY)
