@@ -49,7 +49,7 @@ function M.validate(hex_color, fallback_color)
         or fallback_color
 end
 
----@return { [1]: number, [2]: number, [3]: number }
+---@return { [1]: number?, [2]: number?, [3]: number? }
 ---@param hex_color string
 function M.hexToRgb(hex_color)
     local hex_chars = "[abcdef0-9][abcdef0-9]"
@@ -69,9 +69,9 @@ function M.hexToRgb(hex_color)
 
     local r, g, b = string.match(hex_color, pattern)
     return {
-        tonumber(r, 16),
-        tonumber(g, 16),
-        tonumber(b, 16),
+        tonumber(r or "", 16),
+        tonumber(g or "", 16),
+        tonumber(b or "", 16),
     }
 end
 
