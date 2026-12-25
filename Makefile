@@ -88,6 +88,8 @@ PHONY += ./doc/neopywal.txt
 		--treesitter true \
 		--vim-version "nvim >= 0.8.0" \
 		--description '(Neo)pywal for (Neo)vim'
+	sed "s/\*neopywal.txt\*/\*neopywal\*/g" $@ > $@.tmp; \
+	mv -vf $@.tmp $@
 
 define make-doc-rule
 PHONY += ./doc/$(notdir $(basename $(1))).txt
