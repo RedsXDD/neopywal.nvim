@@ -2,7 +2,7 @@
 -- https://github.com/catppuccin/nvim -- Where i took the original compiler code.
 -- https://github.com/EdenEast/nightfox.nvim -- The plugin catppuccin credits.
 
----@class Neopywal.lib.compiler
+---@as Neopywal.lib.compiler
 local M = {}
 
 local function inspect(t)

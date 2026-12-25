@@ -1,4 +1,4 @@
----@class Neopywal
+---@as Neopywal
 local M = {}
 local Config = require("neopywal.lib.config")
 M.setup = Config.setup

@@ -1,4 +1,4 @@
----@class Neopywal.theme.plugins.barbecue
+---@as Neopywal.theme.plugins.barbecue
 local M = {}
 local O = require("neopywal.lib.config").options
 local C = require("neopywal.lib.palette").get()

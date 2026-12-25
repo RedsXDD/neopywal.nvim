@@ -1,4 +1,4 @@
----@class Neopywal.lib.palette
+---@as Neopywal.lib.palette
 local M = {}
 local is_kitty = vim.env.KITTY_WINDOW_ID and true or false
 local path_sep = jit and (jit.os == "Windows" and "\\" or "/")

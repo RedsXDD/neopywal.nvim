@@ -1,4 +1,4 @@
----@class Neopywal.theme.plugins.clap
+---@as Neopywal.theme.plugins.clap
 local M = {}
 local C = require("neopywal.lib.palette").get()
 local O = require("neopywal.lib.config").options

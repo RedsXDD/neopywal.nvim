@@ -1,7 +1,7 @@
 -- vim:fileencoding=utf-8:foldmethod=marker:foldenable
 -- Inspiration: https://github.com/catppuccin/nvim/blob/main/lua/catppuccin/groups/integrations/feline.lua
 
----@class Neopywal.theme.plugins.feline
+---@as Neopywal.theme.plugins.feline
 local M = {}
 
 local C = require("neopywal.lib.palette").get()

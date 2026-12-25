@@ -3,7 +3,7 @@
 -- | A | B | C                             X | Y | Z |
 -- +-------------------------------------------------+
 
----@class Neopywal.theme.plugins.lualine
+---@as Neopywal.theme.plugins.lualine
 local M = {}
 local O = require("neopywal.lib.config").options
 local C = require("neopywal.lib.palette").get()

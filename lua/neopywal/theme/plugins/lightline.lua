@@ -1,4 +1,4 @@
----@class Neopywal.theme.plugins.lightline
+---@as Neopywal.theme.plugins.lightline
 local M = {}
 local C = require("neopywal.lib.palette").get()
 local U = require("neopywal.utils.color")

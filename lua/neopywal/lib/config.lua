@@ -1,4 +1,4 @@
----@class Neopywal.lib.config
+---@as Neopywal.lib.config
 local M = {}
 
 local path_sep = jit and (jit.os == "Windows" and "\\" or "/")

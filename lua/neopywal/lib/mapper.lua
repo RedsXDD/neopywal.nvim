@@ -1,4 +1,4 @@
----@class Neopywal.lib.mapper
+---@as Neopywal.lib.mapper
 local M = {}
 
 local function couldnt_load(type, module)

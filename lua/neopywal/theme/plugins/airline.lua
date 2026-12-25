@@ -1,4 +1,4 @@
----@class Neopywal.theme.plugins.airline
+---@as Neopywal.theme.plugins.airline
 local M = {}
 local C = require("neopywal.lib.palette").get()
 local U = require("neopywal.utils.color")
