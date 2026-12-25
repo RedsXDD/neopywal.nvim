@@ -29,6 +29,7 @@ test:
 	@cp $(CURDIR)/tests/colors-wal.vim "$${HOME}/.cache/wal/"
 	@nvim --headless -u tests/lazy.lua +q
 	@nvim --headless --noplugin -u tests/plenary.lua -c "PlenaryBustedDirectory tests/ { minimal_init = './tests/plenary.lua', sequential = true }"
+	@rm -rf "$(CURDIR)/.repro"
 
 PHONY += bench bench-setup check-hyprfine $(BENCH_TARGETS)
 check-hyperfine:
