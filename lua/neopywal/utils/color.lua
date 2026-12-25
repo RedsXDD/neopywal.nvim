@@ -43,11 +43,10 @@ function M.validate(hex_color, fallback_color)
 
     hex_color = hex_color ~= "" and hex_color or fallback_color
     hex_color = string.lower(hex_color)
-    hex_color = string.find(hex_color, pattern) ~= nil and hex_color
-        or C[hex_color] ~= nil and C[hex_color]
-        or fallback_color
 
-    return hex_color
+    return (string.find(hex_color, pattern) ~= nil and hex_color)
+        or (C[hex_color] ~= nil and C[hex_color])
+        or fallback_color
 end
 
 ---@return { [1]: number, [2]: number, [3]: number }
