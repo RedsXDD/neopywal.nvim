@@ -1,5 +1,5 @@
 *neopywal-highlights*                                  Neopywal Highlights
-                            For nvim >= 0.8.0    Last change: 2026 December 24
+                            For nvim >= 0.8.0    Last change: 2026 December 25
 
 Neopywal has a dedicated option for customizing highlight groups within the
 `setup()` function. It is called `custom_highlights` and it gives the ability
