@@ -661,7 +661,8 @@
 ---@field view? Neopywal.theme.plugins.feline.options.view
 ---@field mode_colors table<string, table<string<NeopywalAlias.valid_feline_mode_colors>, string<NeopywalAlias.valid_colors>>>
 -- }}}
----@alias NeopywalAlias.valid_feline_mode_colors --{{{
+-- {{{
+---@alias NeopywalAlias.valid_feline_mode_colors
 ---| "NORMAL"
 ---| "N-PENDING"
 ---| "INSERT"
