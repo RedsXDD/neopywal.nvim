@@ -189,7 +189,7 @@ There are a few things to note:
 - [Eylles](https://github.com/eylles) (For maintaining [Pywal16](https://github.com/eylles/pywal16), a fork of Pywal that can generate 16 colors instead of 8).
 - [Explosion Mental](https://codeberg.org/explosion-mental) (For creating/maintaining [Wallust](https://codeberg.org/explosion-mental/wallust), a modern replacement for Pywal written in Rust).
 - [Iniox](https://github.com/InioX) (For creating/maintaining [Matugen](https://github.com/InioX/matugen), a material you based colorscheme generator.
-- [Danihek](https://github.com/danihek) (For creating/maintaining [Hellwal](https://github.com/danihek/hellwal), a Pywal-like palette generator written in C++.
+- [Danihek](https://github.com/danihek) (For creating/maintaining [Hellwal](https://github.com/danihek/hellwal), a fast Pywal-like palette generator written in C.
 
 <!-- }}} -->
 <!-- Notes {{{ -->
