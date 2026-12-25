@@ -822,8 +822,8 @@ describe("palette", function()
         assert.are_not.same(C_light.test_color_dark, C_light.color0)
     end)
     --: }}}
-    --: get can overwrite and export colors {{{
-    it("get can overwrite and export colors", function()
+    --: get_colors can overwrite and export colors {{{
+    it("get_colors can overwrite and export colors", function()
         local C_dark = Neopywal.get_colors("dark", false, {
             dark = { color0 = "#000000" },
             light = { color7 = "#ffffff" },
@@ -845,8 +845,8 @@ describe("palette", function()
         assert.are_not.same(C_light.color6, "#00ffff")
     end)
     --: }}}
-    --: get can overwrite and export colors using a function {{{
-    it("get can overwrite and export colors using a function", function()
+    --: get_colors can overwrite and export colors using a function {{{
+    it("get_colors can overwrite and export colors using a function", function()
         local C_dark_old = Neopywal.get_colors("dark")
         local C_light_old = Neopywal.get_colors("light")
 
@@ -895,9 +895,9 @@ describe("palette", function()
         assert.are_not.same(C_light.color6, C_light_old.color7)
     end)
     --: }}}
-    --: get can overwrite and export colors using individual functions {{{
+    --: get_colors can overwrite and export colors using individual functions {{{
     it(
-        "get can overwrite and export colors using individual functions",
+        "get_colors can overwrite and export colors using individual functions",
         function()
             local C_dark_old = Neopywal.get_colors("dark")
             local C_light_old = Neopywal.get_colors("light")
@@ -924,8 +924,8 @@ describe("palette", function()
         end
     )
     --: }}}
-    --: get can create and export new colors {{{
-    it("get can create and export new colors", function()
+    --: get_colors can create and export new colors {{{
+    it("get_colors can create and export new colors", function()
         local C_dark = Neopywal.get_colors("dark", false, {
             dark = {
                 dark_test_color_dark = "#000000",
@@ -959,59 +959,65 @@ describe("palette", function()
         assert.are_not.same(C_light.light_test_color_dark, "#00ffff")
     end)
     --: }}}
-    --: get can create and export new colors using a function {{{
-    it("get can create and export new colors using a function", function()
-        local C_dark_old = Neopywal.get_colors("dark")
-        local C_light_old = Neopywal.get_colors("light")
-
-        local C_dark = Neopywal.get_colors(
-            "dark",
-            false,
-            function(C)
-                return {
-                    dark = {
-                        dark_test_color_dark = C.color0,
-                    },
-                    light = {
-                        dark_test_color_light = C.color7,
-                    },
-                    all = {
-                        dark_test_color_all = C.color1,
-                    },
-                }
-            end
-        )
-
-        local C_light = Neopywal.get_colors(
-            "light",
-            false,
-            function(C)
-                return {
-                    dark = {
-                        light_test_color_dark = C.color3,
-                    },
-                    light = {
-                        light_test_color_light = C.color2,
-                    },
-                    all = {
-                        light_test_color_all = C.color4,
-                    },
-                }
-            end
-        )
-
-        assert.same(C_dark.dark_test_color_dark, C_dark_old.color0)
-        assert.same(C_dark.dark_test_color_all, C_dark_old.color1)
-        assert.are_not.same(C_dark.dark_test_color_light, C_dark_old.color7)
-
-        assert.same(C_light.light_test_color_light, C_light_old.color2)
-        assert.same(C_light.light_test_color_all, C_light_old.color4)
-        assert.are_not.same(C_light.light_test_color_dark, C_light_old.color3)
-    end)
-    --: }}}
-    --: get can create and export new colors using individual functions {{{
+    --: get_colors can create and export new colors using a function {{{
     it(
-        "get can create and export new colors using individual functions",
+        "get_colors can create and export new colors using a function",
+        function()
+            local C_dark_old = Neopywal.get_colors("dark")
+            local C_light_old = Neopywal.get_colors("light")
+
+            local C_dark = Neopywal.get_colors(
+                "dark",
+                false,
+                function(C)
+                    return {
+                        dark = {
+                            dark_test_color_dark = C.color0,
+                        },
+                        light = {
+                            dark_test_color_light = C.color7,
+                        },
+                        all = {
+                            dark_test_color_all = C.color1,
+                        },
+                    }
+                end
+            )
+
+            local C_light = Neopywal.get_colors(
+                "light",
+                false,
+                function(C)
+                    return {
+                        dark = {
+                            light_test_color_dark = C.color3,
+                        },
+                        light = {
+                            light_test_color_light = C.color2,
+                        },
+                        all = {
+                            light_test_color_all = C.color4,
+                        },
+                    }
+                end
+            )
+
+            assert.same(C_dark.dark_test_color_dark, C_dark_old.color0)
+            assert.same(C_dark.dark_test_color_all, C_dark_old.color1)
+            assert.are_not.same(C_dark.dark_test_color_light, C_dark_old.color7)
+
+            assert.same(C_light.light_test_color_light, C_light_old.color2)
+            assert.same(C_light.light_test_color_all, C_light_old.color4)
+            assert.are_not.same(
+                C_light.light_test_color_dark,
+                C_light_old.color3
+            )
+        end
+    )
+    --: }}}
+    --: get_colors can create and export new colors using individual functions {{{
+    it(
+        "get_colors can create and export new colors using individual functions",
         function()
             local C_dark_old = Neopywal.get_colors("dark")
             local C_light_old = Neopywal.get_colors("light")
