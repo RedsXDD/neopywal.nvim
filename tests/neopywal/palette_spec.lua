@@ -260,6 +260,7 @@ describe("palette", function()
         assert.equals(Palette.options.use_palette.light, expected_scheme_file)
     end)
     --: }}}
+    --: loads and maps Hellwal palette globals {{{
     it("loads and maps Hellwal palette globals", function()
         local fixture = vim.fn.getcwd() .. "/tests/colors-hellwal.vim"
         Palette.setup({ use_palette = fixture })
