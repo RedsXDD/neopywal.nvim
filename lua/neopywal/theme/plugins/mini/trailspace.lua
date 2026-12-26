@@ -21,18 +21,16 @@ function M.get()
         }
     end
 
-    if color_opts ~= nil and type(color_opts) == "string" then
-        local color = color_opts
-        if type(color) == "function" then color = color(C) end
-        color = require("neopywal.utils.color").validate(color, C.warn)
-
-        return {
-            MiniTrailspace = {
-                bg = color,
-                styles = O.plugins.mini.trailspace.style or {},
-            },
-        }
-    end
+    if color_opts == nil or type(color_opts) ~= "string" then return {} end
+    local color = color_opts
+    if type(color) == "function" then color = color(C) end
+    color = require("neopywal.utils.color").validate(color, C.warn)
+    return {
+        MiniTrailspace = {
+            bg = color,
+            styles = O.plugins.mini.trailspace.style or {},
+        },
+    }
 end
 
 return M
