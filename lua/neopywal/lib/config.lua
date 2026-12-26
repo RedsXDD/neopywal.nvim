@@ -471,6 +471,25 @@ function M.reset() M.options = deep_copy(M.default_options) end
 setmetatable(M, {
     __index = function(_, k)
         if k == "options" then return M.default_options end
+        if not vim.g.neopywal_debug then return end
+
+        -- HACK: Used for unit testing.
+        if k == "all_plugins_enabled" then
+            local p = setup_plugins(true)
+            for plugin in pairs(p) do
+                if plugin ~= "mini" then
+                    p[tostring(plugin)] = true
+                    goto continue
+                end
+
+                local plugins_mini = p.mini or {}
+                for mini_plugin in pairs(plugins_mini) do
+                    plugins_mini[tostring(mini_plugin)] = true
+                end
+                ::continue::
+            end
+            return p
+        end
     end,
 })
 
