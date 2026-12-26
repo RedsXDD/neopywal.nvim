@@ -1,4 +1,5 @@
 ---@diagnostic disable: undefined-field, undefined-global
+vim.uv = vim.uv or vim.loop
 local cwd = vim.uv.cwd()
 
 local path_sep = jit and (jit.os == "Windows" and "\\" or "/")
@@ -12,7 +13,7 @@ local status, error = pcall(function()
     end
 
     local lazypath = root .. "/plugins/lazy.nvim"
-    if not vim.loop.fs_stat(lazypath) then
+    if not vim.uv.fs_stat(lazypath) then
         vim.fn.system({
             "git",
             "clone",
@@ -23,18 +24,27 @@ local status, error = pcall(function()
     end
     vim.opt.runtimepath:prepend(lazypath)
 
-    require("lazy").setup({
-        { dir = cwd, dev = true },
-    }, {
+    local debug_getinfo = debug.getinfo(1, "S")
+    assert(debug_getinfo, "failed to retrieve lua debug source path!")
+    local current_file = debug_getinfo.source:sub(2)
+    local plugin_root = vim.fn.fnamemodify(current_file, ":p:h:h")
+    local lazy_opts = {
         root = root .. "/plugins",
         dev = {
-            path = debug.getinfo(1).source:sub(2, -21),
+            path = plugin_root,
         },
-    })
+    }
 
+    local plugins = {
+        { dir = cwd, dev = true },
+    }
+
+    ---@diagnostic disable-next-line: param-type-mismatch
+    require("lazy").setup(plugins, lazy_opts)
     require("neopywal").setup()
     vim.cmd.colorscheme("neopywal")
 end)
 
+---@diagnostic disable-next-line: unnecessary-if
 if error then print(error) end
 vim.cmd(status and "0cq" or "1cq")

@@ -424,8 +424,12 @@ make sure it's one of "all", "warn", "error" or "none".]])
     end
 
     -- Get current hash.
+    local debug_getinfo = debug.getinfo(1, "S")
+    assert(debug_getinfo, "failed to retrieve lua debug source path!")
+    local current_file = debug_getinfo.source:sub(2)
+    local plugin_root = vim.fn.fnamemodify(current_file, ":p:h:h:h:h")
     local ftime = Palette.getftime()
-    local git_path = debug.getinfo(1).source:sub(2, -28) .. ".git"
+    local git_path = plugin_root .. ".git"
     local git = vim.fn.getftime(git_path) -- 2x faster vim.loop.fs_stat
     local hash = require("neopywal.lib.hashing").hash(user_config)
         .. ftime.dark

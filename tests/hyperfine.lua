@@ -25,6 +25,10 @@ vim.opt.runtimepath:prepend(lazypath)
 local has_lazy, lazy = pcall(require, "lazy")
 if not has_lazy then return end
 
+local debug_getinfo = debug.getinfo(1, "S")
+assert(debug_getinfo, "failed to retrieve lua debug source path!")
+local current_file = debug_getinfo.source:sub(2)
+local plugin_root = vim.fn.fnamemodify(current_file, ":p:h:h")
 lazy.setup({
     {
         dir = cwd, -- Neopywal.nvim
@@ -42,10 +46,7 @@ lazy.setup({
 }, {
     root = root .. "/plugins",
     dev = {
-        path = (function()
-            local info = debug.getinfo(1)
-            if info ~= nil then return info.source:sub(2, -21) end
-        end)(),
+        path = plugin_root,
     },
     checker = {
         enabled = false,

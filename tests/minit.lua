@@ -203,12 +203,14 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.runtimepath:prepend(lazypath)
 
-local debug_getinfo = debug.getinfo(1)
+local debug_getinfo = debug.getinfo(1, "S")
 assert(debug_getinfo, "failed to retrieve lua debug source path!")
+local current_file = debug_getinfo.source:sub(2)
+local plugin_root = vim.fn.fnamemodify(current_file, ":p:h:h")
 local lazy_opts = {
     root = root .. "/plugins",
     dev = {
-        path = debug_getinfo.source:sub(2, -21),
+        path = plugin_root,
     },
     profiling = {
         loader = true,
