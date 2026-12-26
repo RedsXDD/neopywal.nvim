@@ -376,7 +376,7 @@ function M.setup(user_config)
     -- Neovide doesn't play well with transparent background colors.
     if vim.g.neovide then M.options.transparent_background = false end
 
-    -- Validate M.options.notifier to be one of it's proper values.
+    -- Validate M.options.notify to be one of it's proper values.
     local validated_notify = false
     for _, v in pairs({ "all", "warn", "error", "none" }) do
         if M.options.notify == v then validated_notify = true end
