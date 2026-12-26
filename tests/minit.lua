@@ -222,10 +222,9 @@ local plugins = {
     {
         dir = cwd,
         opts = {
-
-            use_palette = "" .. cwd .. "/tests/colors-wal.vim",
             default_fileformats = false,
             default_plugins = false,
+            use_palette = "" .. cwd .. "/tests/colors-wal.vim",
         },
         config = function(_, opts)
             vim.g.neopywal_debug = true
