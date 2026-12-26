@@ -2,33 +2,48 @@ local M = {}
 
 ---@return NeopywalAlias.basic_module.get
 function M.get()
-    local color_opts = O.plugins.mini.trailspace.color
-    if type(color_opts) == "table" then
-        local bg = color_opts.bg
-        if type(bg) == "function" then bg = bg(C) end
-        bg = require("neopywal.utils.color").validate(bg, C.warn)
+    ---@type Neopywal.lib.config.options.plugins.mini.trailspace
+    local trailspace = O.plugins.mini.trailspace
+    local color_opts = trailspace.color or {}
+    if type(color_opts) == "function" then color_opts = color_opts(C) end
+    assert(
+        (type(color_opts) == "string" or type(color_opts) == "table"),
+        'Must return value of type `string` or type `table` from require("neopywal").setup({ plugins = { mini = { trailspace = { color = fn(C) } } } })'
+    )
 
-        local fg = color_opts.fg
-        if type(fg) == "function" then fg = fg(C) end
-        fg = require("neopywal.utils.color").validate(fg, C.warn)
-
+    if type(color_opts) == "string" then
         return {
             MiniTrailspace = {
-                bg = bg,
-                fg = fg,
-                styles = O.plugins.mini.trailspace.style or {},
+                styles = trailspace.style or {},
+                bg = require("neopywal.utils.color").validate(
+                    color_opts,
+                    C.warn
+                ),
             },
         }
     end
 
-    if color_opts == nil or type(color_opts) ~= "string" then return {} end
-    local color = color_opts
-    if type(color) == "function" then color = color(C) end
-    color = require("neopywal.utils.color").validate(color, C.warn)
+    local bg = color_opts.bg or ""
+    if type(bg) == "function" then bg = bg(C) end
+    assert(
+        type(bg) == "string",
+        'Must return value of type `string` from require("neopywal").setup({ plugins = { mini = { trailspace = { color = { bg = fn(C) } } } } })'
+    )
+    bg = require("neopywal.utils.color").validate(bg, C.warn)
+
+    local fg = color_opts.fg or ""
+    if type(fg) == "function" then fg = fg(C) end
+    assert(
+        type(fg) == "string",
+        'Must return value of type `string` from require("neopywal").setup({ plugins = { mini = { trailspace = { color = { fg = fn(C) } } } } })'
+    )
+    fg = require("neopywal.utils.color").validate(fg, C.warn)
+
     return {
         MiniTrailspace = {
-            bg = color,
-            styles = O.plugins.mini.trailspace.style or {},
+            bg = bg,
+            fg = fg,
+            styles = trailspace.style or {},
         },
     }
 end
