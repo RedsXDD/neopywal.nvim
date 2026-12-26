@@ -474,6 +474,15 @@ setmetatable(M, {
         if not vim.g.neopywal_debug then return end
 
         -- HACK: Used for unit testing.
+        if k == "all_fileformats_enabled" then
+            local f = setup_fileformats(true)
+            for fileformat in pairs(f) do
+                f[tostring(fileformat)] = true
+            end
+            return f
+        end
+
+        -- HACK: Used for unit testing.
         if k == "all_plugins_enabled" then
             local p = setup_plugins(true)
             for plugin in pairs(p) do
