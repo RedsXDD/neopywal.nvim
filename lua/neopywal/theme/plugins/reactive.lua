@@ -15,7 +15,6 @@ M.default_options = {
         yank = "color3",
     },
 }
-M.options = M.default_options
 
 local did_setup = false
 ---@param user_config? Neopywal.theme.plugins.reactive.options
@@ -169,5 +168,11 @@ function M.get(theme_type)
         return cursorline_theme
     end
 end
+
+setmetatable(M, {
+    __index = function(_, k)
+        if k == "options" then return M.default_options end
+    end,
+})
 
 return M

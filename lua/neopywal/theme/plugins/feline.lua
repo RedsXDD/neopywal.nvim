@@ -71,7 +71,6 @@ M.default_options = {
         },
     },
 }
-M.options = M.default_options
 
 ---@param user_config? Neopywal.theme.plugins.feline.options
 function M.setup(user_config)
@@ -564,5 +563,11 @@ function M.get()
     --: }}}
     return components
 end
+
+setmetatable(M, {
+    __index = function(_, k)
+        if k == "options" then return M.default_options end
+    end,
+})
 
 return M

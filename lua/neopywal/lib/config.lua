@@ -48,7 +48,6 @@ M.default_options = {
     fileformats = {}, -- setup below with function.
     plugins = {}, -- setup below with function.
 }
-M.options = M.default_options
 
 ---@param enable_default_fileformats boolean|nil
 ---@return Neopywal.lib.config.options.fileformats
@@ -468,5 +467,11 @@ local function deep_copy(obj, seen)
     return setmetatable(res, getmetatable(obj))
 end
 function M.reset() M.options = deep_copy(M.default_options) end
+
+setmetatable(M, {
+    __index = function(_, k)
+        if k == "options" then return M.default_options end
+    end,
+})
 
 return M

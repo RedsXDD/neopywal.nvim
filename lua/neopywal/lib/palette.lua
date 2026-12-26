@@ -8,7 +8,6 @@ local M = {
         custom_colors = {} --[[@as Neopywal.lib.config.options.custom_colors]],
     },
 }
-M.options = M.default_options
 
 local is_kitty = vim.env.KITTY_WINDOW_ID and true or false
 local path_sep = jit and (jit.os == "Windows" and "\\" or "/")
@@ -404,5 +403,11 @@ function M.get(theme_style, minimal_palette, extra_colors)
         C --[[@as Neopywal.minimal_palette]]
     ) --[[@as Neopywal.palette]]
 end
+
+setmetatable(M, {
+    __index = function(_, k)
+        if k == "options" then return M.default_options end
+    end,
+})
 
 return M

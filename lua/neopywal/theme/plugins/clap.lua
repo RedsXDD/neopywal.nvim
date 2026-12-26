@@ -17,7 +17,6 @@ M.default_options = {
         current_selection = { "bold" },
     },
 }
-M.options = M.default_options
 
 local did_setup = false
 ---@param user_config? Neopywal.theme.plugins.clap.options?
@@ -115,5 +114,11 @@ function M.get()
 
     return neopywal
 end
+
+setmetatable(M, {
+    __index = function(_, k)
+        if k == "options" then return M.default_options end
+    end,
+})
 
 return M
