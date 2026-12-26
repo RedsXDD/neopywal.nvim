@@ -122,7 +122,7 @@ jobs:
         with:
           neovim: true
           version: "stable"
-      - run: nvim --version
+      - run: nvim -V1 -v
       - name: Generate vim helptags
         run: |
           nvim --headless -c 'echo "Generating helptags ...\n"' -c 'helptags ./doc' -c 'echo "Helptags generated.\n"' -c 'quit'

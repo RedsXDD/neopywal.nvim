@@ -32,7 +32,7 @@ jobs:
           neovim: true
           version: ${{ matrix.nvim-versions }}
       - name: Neovim Version
-        run: nvim --version
+        run: nvim -V1 -v
       - name: colors-wal.vim (Windows)
         if: matrix.os == 'windows-latest'
         run: |
@@ -47,5 +47,6 @@ jobs:
         run: |
           nvim --headless -u tests/lazy.lua +q
       - name: Plenary Tests
-        run: nvim --headless --noplugin -u tests/plenary.lua -c "PlenaryBustedDirectory
+        run:
+          nvim --headless --noplugin -u tests/plenary.lua -c "PlenaryBustedDirectory
           tests/ { minimal_init = './tests/plenary.lua', sequential = true }"
