@@ -18,7 +18,7 @@ end
 
 ---@param theme_style? NeopywalAlias.theme_styles
 function M.get(theme_style)
-    local theme = {}
+    local theme = { fileformats = {}, plugins = {} }
     if not theme_style or theme_style ~= "dark" and theme_style ~= "light" then
         theme_style = vim.o.background
     end
@@ -28,49 +28,56 @@ function M.get(theme_style)
     O = require("neopywal.lib.config").options
     U = require("neopywal.utils.color")
 
+    local DEF = require("neopywal.lib.config").default_options
+    local fileformats = O.fileformats or {}
+    local plugins = O.plugins or {}
+    local plugins_mini = plugins.mini or {}
+
     -- Get highlights for enabled fileformats.
-    local fileformats = {}
-    for fileformat, option in pairs(O.fileformats) do
+    for fileformat, option in pairs(fileformats) do
         if option == true or type(option) == "table" and option.enabled then
-            local default_config =
-                require("neopywal.lib.config").default_options.fileformats[fileformat]
-            O.fileformats[fileformat] = type(default_config) == "table"
+            local default_config = DEF.fileformats[fileformat]
+
+            fileformats[fileformat] = type(default_config) == "table"
                     and default_config
                 or {}
-            O.fileformats[fileformat].enabled = true
+
+            fileformats[fileformat].enabled = true
             local has_module, module =
                 pcall(require, "neopywal.theme.fileformats." .. fileformat)
+
             if not has_module then
                 couldnt_load("fileformat", fileformat)
             else
-                fileformats =
-                    vim.tbl_deep_extend("force", fileformats, module.get()) --[[@as table]]
+                theme.fileformats = vim.tbl_deep_extend(
+                    "force",
+                    theme.fileformats,
+                    module.get()
+                ) --[[@as table]]
             end
         end
     end
 
     -- Get highlights for enabled plugins.
-    local plugins = {}
     local function load_plugin(plugin, is_mini)
-        local option = is_mini and O.plugins.mini[plugin] or O.plugins[plugin]
-        local default_config = is_mini
-                and require("neopywal.lib.config").default_options.plugins.mini[plugin]
-            or require("neopywal.lib.config").default_options.plugins[plugin]
+        local option = is_mini and plugins_mini[plugin] or plugins[plugin]
+        local default_config = is_mini and DEF.plugins.mini[plugin]
+            or DEF.plugins[plugin]
 
         local apply = false
         if type(option) == "table" and option.enabled then
             apply = true
         elseif option == true then
             if is_mini == false then
-                O.plugins[plugin] = type(default_config) == "table"
+                plugins[plugin] = type(default_config) == "table"
                         and default_config
                     or {}
-                O.plugins[plugin].enabled = true
+                plugins[plugin].enabled = true
             else
-                O.plugins.mini[plugin] = type(default_config) == "table"
+                plugins_mini[plugin] = type(default_config) == "table"
                         and default_config
                     or {}
-                O.plugins.mini[plugin].enabled = true
+                plugins_mini[plugin].enabled = true
             end
             apply = true
         end
@@ -83,19 +90,22 @@ function M.get(theme_style)
             if not has_module then
                 couldnt_load("plugin", plugin_name)
             else
-                plugins = vim.tbl_deep_extend("force", plugins, module.get()) --[[@as table]]
+                theme.plugins =
+                    vim.tbl_deep_extend("force", theme.plugins, module.get()) --[[@as table]]
             end
         end
     end
 
-    for plugin in pairs(O.plugins) do
-        if plugin == "mini" then
-            for mini_plugin in pairs(O.plugins.mini) do
-                load_plugin(mini_plugin, true)
-            end
-        else
+    for plugin in pairs(plugins) do
+        if plugin ~= "mini" then
             load_plugin(plugin, false)
+            goto continue
         end
+
+        for mini_plugin in pairs(plugins_mini) do
+            load_plugin(mini_plugin, true)
+        end
+        ::continue::
     end
 
     -- Get user-defined highlights.
@@ -109,8 +119,6 @@ function M.get(theme_style)
     theme.editor = require("neopywal.theme.editor").get()
     theme.syntax = require("neopywal.theme.syntax").get()
     theme.terminal = require("neopywal.theme.terminal").get()
-    theme.fileformats = fileformats
-    theme.plugins = plugins
     theme.custom_highlights = vim.tbl_deep_extend(
         "keep",
 
