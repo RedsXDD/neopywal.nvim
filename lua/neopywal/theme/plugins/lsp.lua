@@ -70,9 +70,12 @@ end
 
 ---@return NeopywalAlias.basic_module.get
 function M.get()
-    local virtual_text = O.plugins.lsp.virtual_text
-    local underlines = O.plugins.lsp.underlines
-    local inlay_hints = O.plugins.lsp.inlay_hints
+    ---@type Neopywal.lib.config.options.plugins.lsp
+    local lsp = O.plugins.lsp or {}
+    local virtual_text = lsp.virtual_text or {}
+    local underlines = lsp.underlines or {}
+    local inlay_hints = lsp.inlay_hints or {}
+
     local darkening_percentage = 0.2
     local tokens = semantic_tokens()
 

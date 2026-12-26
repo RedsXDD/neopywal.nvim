@@ -2,11 +2,13 @@ local M = {}
 
 ---@return NeopywalAlias.basic_module.get
 function M.get()
-    local saga_kinds = require("neopywal.utils.kinds").get(
-        "Saga%s",
-        { styles = O.plugins.lspsaga.winbar_style or {} }
-    )
+    ---@type Neopywal.lib.config.options.plugins.lspsaga
+    local lspsaga = O.plugins.lspsaga or {}
     local lsp_kinds = require("neopywal.utils.kinds").get("LspKind%s")
+    local saga_kinds = require("neopywal.utils.kinds").get("Saga%s", {
+        styles = lspsaga.winbar_style ~= nil and lspsaga.winbar_style or {},
+    })
+
     return vim.tbl_deep_extend("force", saga_kinds, lsp_kinds, {
         -- General.
         SagaBeacon = { bg = U.blend(C.color4, C.background, 0.2) },
@@ -23,16 +25,16 @@ function M.get()
 
         -- Winbar.
         SagaFolderName = {
-            fg = O.plugins.lspsaga.dim_folder and C.comment or C.foreground,
-            styles = O.plugins.lspsaga.winbar_style or {},
+            fg = lspsaga.dim_folder and C.comment or C.foreground,
+            styles = lspsaga.winbar_style or {},
         },
         SagaFileName = {
-            fg = O.plugins.lspsaga.dim_filename and C.comment or C.foreground,
-            styles = O.plugins.lspsaga.winbar_style or {},
+            fg = lspsaga.dim_filename and C.comment or C.foreground,
+            styles = lspsaga.winbar_style or {},
         },
         SagaSep = {
-            fg = O.plugins.lspsaga.dim_separator and C.comment or C.foreground,
-            styles = O.plugins.lspsaga.winbar_style or {},
+            fg = lspsaga.dim_separator and C.comment or C.foreground,
+            styles = lspsaga.winbar_style or {},
         },
         SagaWinbarSep = { link = "SagaSep" },
 
@@ -51,7 +53,7 @@ function M.get()
     })
 end
 
----@return { [string]: string[] }
+---@return table<string, string[]>
 function M.get_kinds()
     return {
         Array = { " ", "LspKindArray" },

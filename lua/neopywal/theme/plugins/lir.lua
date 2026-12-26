@@ -2,6 +2,8 @@ local M = {}
 
 ---@return NeopywalAlias.basic_module.get
 function M.get()
+    ---@type Neopywal.lib.config.options.plugins.lir
+    local lir = O.plugins.lir or {}
     local ret = {
         LirFloatNormal = { link = "NormalFloat" },
         LirDir = { link = "Directory" },
@@ -14,7 +16,7 @@ function M.get()
         DevIconLirFolderNode = { link = "Directory" },
     }
 
-    if O.plugins.lir.git_status then
+    if lir.git_status then
         ret = vim.tbl_deep_extend("keep", ret, {
             LirGitStatusBracket = { fg = C.special },
             LirGitStatusIndex = { fg = C.color6 },
@@ -22,7 +24,7 @@ function M.get()
             LirGitStatusUnmerged = { fg = C.warn },
             LirGitStatusUntracked = { fg = C.diff_untracked },
             LirGitStatusIgnored = { fg = C.unnecessary },
-        })
+        }) --[[@as NeopywalAlias.basic_module.get]]
     end
 
     return ret

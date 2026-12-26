@@ -42,13 +42,21 @@ function M.setup(user_config)
         local default_color = C[M.default_options.mode_colors[option]]
         local final_color = M.options.mode_colors[option]
         if type(final_color) == "function" then final_color = final_color(C) end
+        assert(
+            type(final_color) == "string",
+            string.format(
+                'Must return value of type `string` from require("neopywal.theme.plugins.airline").setup({ mode_colors = { %s = fn(C) } })',
+                tostring(option)
+            )
+        )
+
         final_color =
             require("neopywal.utils.color").validate(final_color, default_color)
         M.options.mode_colors[option] = final_color
     end
 
     for option in pairs(M.options.cterm_colors) do
-        vim.validate({ option = { M.options.cterm_colors[option], "number" } })
+        vim.validate({ option = { M.options.cterm_colors[option], "number" } } --[[@as table]])
     end
 
     local final_styles = {}
@@ -80,15 +88,19 @@ function M.setup(user_config)
     did_setup = true
 end
 
+---@return Neopywal.theme.plugins.airline.get.ret
 function M.get()
     if not did_setup then M.setup() end
 
+    ---@class Neopywal.theme.plugins.airline.get.ret
     local neopywal = {}
     local mode_colors = M.options.mode_colors
     local cterm_colors = M.options.cterm_colors
     local styles = M.options.styles
 
+    ---@class Neopywal.theme.plugins.airline.get.ret.normal
     neopywal.normal = {
+        ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_a
         airline_a = {
             C.background,
             mode_colors.normal,
@@ -96,6 +108,7 @@ function M.get()
             cterm_colors.normal,
             styles.a,
         }, -- guifg, guibg, ctermfg, ctermbg, styles
+        ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_b
         airline_b = {
             C.foreground,
             U.blend(C.color8, C.background, 0.5),
@@ -103,6 +116,7 @@ function M.get()
             8,
             styles.b,
         }, -- guifg, guibg, ctermfg, ctermbg, styles
+        ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_c
         airline_c = {
             C.foreground,
             U.blend(C.color8, C.background, 0.3),
@@ -110,6 +124,7 @@ function M.get()
             0,
             styles.c,
         }, -- guifg, guibg, ctermfg, ctermbg, styles
+        ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_x
         airline_x = {
             C.foreground,
             U.blend(C.color8, C.background, 0.3),
@@ -117,6 +132,7 @@ function M.get()
             0,
             styles.x,
         }, -- guifg, guibg, ctermfg, ctermbg, styles
+        ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_y
         airline_y = {
             C.foreground,
             U.blend(C.color8, C.background, 0.5),
@@ -124,6 +140,7 @@ function M.get()
             8,
             styles.y,
         }, -- guifg, guibg, ctermfg, ctermbg, styles
+        ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_z
         airline_z = {
             C.background,
             mode_colors.normal,
@@ -131,7 +148,9 @@ function M.get()
             cterm_colors.normal,
             styles.z,
         }, -- guifg, guibg, ctermfg, ctermbg, styles
+        ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_warning
         airline_warning = { C.background, C.warn, 0, 208, styles.z },
+        ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_warning_to_airline_error : Neopywal.theme.plugins.airline.get.ret.normal.airline_warning
         airline_warning_to_airline_error = {
             C.background,
             C.warn,
@@ -139,9 +158,11 @@ function M.get()
             208,
             styles.z,
         },
+        ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_error
         airline_error = { C.background, C.error, 0, 196, styles.z },
     }
 
+    ---@class Neopywal.theme.plugins.airline.get.ret.visual : Neopywal.theme.plugins.airline.get.ret.normal
     neopywal.visual = {
         airline_a = {
             C.background,
@@ -159,6 +180,7 @@ function M.get()
         }, -- guifg, guibg, ctermfg, ctermbg, styles
     }
 
+    ---@class Neopywal.theme.plugins.airline.get.ret.insert : Neopywal.theme.plugins.airline.get.ret.normal
     neopywal.insert = {
         airline_a = {
             C.background,
@@ -176,6 +198,7 @@ function M.get()
         }, -- guifg, guibg, ctermfg, ctermbg, styles
     }
 
+    ---@class Neopywal.theme.plugins.airline.get.ret.commandline : Neopywal.theme.plugins.airline.get.ret.normal
     neopywal.commandline = {
         airline_a = {
             C.background,
@@ -193,6 +216,7 @@ function M.get()
         }, -- guifg, guibg, ctermfg, ctermbg, styles
     }
 
+    ---@class Neopywal.theme.plugins.airline.get.ret.replace : Neopywal.theme.plugins.airline.get.ret.normal
     neopywal.replace = {
         airline_a = {
             C.background,
@@ -210,6 +234,7 @@ function M.get()
         }, -- guifg, guibg, ctermfg, ctermbg, styles
     }
 
+    ---@class Neopywal.theme.plugins.airline.get.ret.terminal : Neopywal.theme.plugins.airline.get.ret.normal
     neopywal.terminal = {
         airline_a = {
             C.background,
@@ -227,6 +252,7 @@ function M.get()
         }, -- guifg, guibg, ctermfg, ctermbg, styles
     }
 
+    ---@class Neopywal.theme.plugins.airline.get.ret.inactive : Neopywal.theme.plugins.airline.get.ret.normal
     neopywal.inactive = {
         airline_a = neopywal.normal.airline_b,
         airline_b = neopywal.normal.airline_b,

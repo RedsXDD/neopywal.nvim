@@ -7,6 +7,7 @@ function M.get()
         "NavbuddyCursorLine%s",
         { bg = C.background, styles = { "bold", "reverse" } }
     )
+
     return vim.tbl_deep_extend("force", kinds, cursorline_kinds, {
         NavbuddyCursorLine = { styles = { "bold", "reverse" } },
         NavbuddyCursor = { bg = C.background, blend = 100 },

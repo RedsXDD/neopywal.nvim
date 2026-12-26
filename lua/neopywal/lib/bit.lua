@@ -8,7 +8,7 @@ local MOD = 2 ^ 32
 local function memoize(f)
     local mt = {}
     local t = setmetatable({}, mt)
-    function mt:__index(k)
+    function mt.__index(k)
         local v = f(k)
         t[k] = v
         return v
@@ -22,12 +22,12 @@ local function make_bitop_uncached(t, m)
         local res, p = 0, 1
         while a ~= 0 and b ~= 0 do
             local am, bm = a % m, b % m
-            res = res + t[am][bm] * p
+            res = (res + t[am][bm] * p) --[[@as integer]]
             a = (a - am) / m
             b = (b - bm) / m
-            p = p * m
+            p = (p * m) --[[@as integer]]
         end
-        res = res + (a + b) * p
+        res = (res + (a + b) * p) --[[@as integer]]
         return res
     end
 
@@ -51,6 +51,7 @@ local bxor = make_bitop({
 local lshift, rshift
 
 lshift = function(a, disp) -- Lua5.2 inspired
+    ---@diagnostic disable-next-line: need-check-nil
     if disp < 0 then return rshift(a, -disp) end
     return (a * 2 ^ disp) % 2 ^ 32
 end

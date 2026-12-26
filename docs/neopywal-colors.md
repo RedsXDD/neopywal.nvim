@@ -128,10 +128,10 @@ The `get_colors()` takes three optional parameters, `theme_style`, `minimal_pale
 - `extra_colors` functions exactly the same as the `custom_colors` option found in Neopywal's setup function. Any and all of the configuration that you can do on `custom_colors` can be used here.
 
 ```lua
----@return NeopywalPalette
----@param theme_style? ThemeStyles
+---@return Neopywal.palette | Neopywal.minimal_palette
+---@param theme_style? NeopywalAlias.theme_styles
 ---@param minimal_palette? boolean
----@param extra_colors? Neopywal.lib.config.options.custom_colors | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: string }
+---@param extra_colors? NeopywalAlias.get_colors.extra_colors
 local C = require("neopywal").get_colors(theme_style?, minimal_palette?, extra_colors?)
 ```
 

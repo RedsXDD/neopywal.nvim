@@ -39,7 +39,7 @@ local function compile(theme_style)
     local theme = require("neopywal.lib.mapper").get(theme_style)
     local highlights = vim.tbl_deep_extend(
         "keep",
-        theme.custom_highlights,
+        theme.custom_highlights --[[@as table]],
         theme.editor,
         theme.syntax,
         theme.fileformats,
@@ -119,7 +119,7 @@ local h = vim.api.nvim_set_hl]],
         end
     end
 
-    ---@diagnostic disable-next-line: deprecated
+    ---@diagnostic disable-next-line: deprecated, access-invisible
     local ls = load or loadstring
     local f = ls(table.concat(lines, "\n"))
     if not f then

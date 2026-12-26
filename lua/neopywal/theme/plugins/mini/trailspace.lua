@@ -1,6 +1,6 @@
 local M = {}
 
----@return NeopywalAlias.basic_module.get
+---@return table<string, Neopywal.valid_highlights>
 function M.get()
     ---@type Neopywal.lib.config.options.plugins.mini.trailspace
     local trailspace = O.plugins.mini.trailspace

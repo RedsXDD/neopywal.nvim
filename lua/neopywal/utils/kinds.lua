@@ -2,7 +2,7 @@ local M = {}
 local C = require("neopywal.lib.palette").get()
 
 -- LSP symbol kind and completion kind highlights.
----@type { [string]: Neopywal.valid_highlights }
+---@type NeopywalAlias.basic_module.get
 local kinds = {
     Array = { fg = C.special }, --  Links to "@punctuation.bracket" => "Special".
     Boolean = { fg = C.boolean }, --  Links to "@boolean" => "Boolean".
@@ -45,7 +45,7 @@ local kinds = {
     Variable = { fg = C.variable }, --  Links to "@variable" => "Variable".
 }
 
----@return { [string]: Neopywal.valid_highlights }
+---@return NeopywalAlias.basic_module.get
 ---@param pattern? string
 ---@param append_to_hls? Neopywal.valid_highlights
 function M.get(pattern, append_to_hls)

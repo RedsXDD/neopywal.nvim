@@ -41,8 +41,8 @@ M.default_options = {
         types = { "italic" },
         operators = {},
     },
-    custom_colors = {},
-    custom_highlights = {},
+    custom_colors = {} --[[@as Neopywal.lib.config.options.custom_colors]],
+    custom_highlights = {} --[[@as Neopywal.lib.config.options.custom_highlights]],
     default_fileformats = true,
     default_plugins = true,
     fileformats = {}, -- setup below with function.
@@ -114,7 +114,7 @@ local function setup_plugins(enable_default_plugins)
             and M.default_options.default_plugins
         or enable_default_plugins
 
-    return {
+    return { --[[@as Neopywal.lib.config.options.plugins]]
         aerial = enabled_bydefault,
         ale = false,
         alpha = enabled_bydefault,
@@ -372,7 +372,7 @@ function M.setup(user_config)
     M.default_options.fileformats = setup_fileformats(fileformats_are_enabled)
 
     -- Create the final configuration table.
-    M.options = vim.tbl_deep_extend("keep", user_config, M.default_options)
+    M.options = vim.tbl_deep_extend("keep", user_config, M.default_options) --[[@as Neopywal.lib.config.options]]
 
     -- Neovide doesn't play well with transparent background colors.
     if vim.g.neovide then M.options.transparent_background = false end
@@ -393,8 +393,9 @@ make sure it's one of "all", "warn", "error" or "none".]])
     end
 
     -- Coc.nvim depends on lsp highlights.
-    local coc = M.options.plugins.coc
-    local lsp = M.options.plugins.lsp
+    local plugins = M.options.plugins or { coc = {}, lsp = {} } --[[@as table]]
+    local coc = plugins.coc
+    local lsp = plugins.lsp
     local coc_is_enabled = coc == true
         or type(coc) == "table" and coc.enabled == true
     if coc_is_enabled then
@@ -407,7 +408,7 @@ make sure it's one of "all", "warn", "error" or "none".]])
 
     -- Setup new palette configuration.
     local Palette = require("neopywal.lib.palette")
-    Palette.setup({
+    Palette.setup({ --[[@as Neopywal.lib.palette.options]]
         use_palette = M.options.use_palette,
         custom_colors = M.options.custom_colors,
     })

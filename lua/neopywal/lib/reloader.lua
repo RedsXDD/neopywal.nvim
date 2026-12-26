@@ -37,6 +37,9 @@ local function augroups()
 end
 
 M.lock = { dark = false, light = false }
+---@return nil
+---@param theme_style NeopywalAlias.theme_styles
+---@param template_path string?
 local function init(theme_style, template_path)
     if not theme_style or theme_style ~= "dark" and theme_style ~= "light" then
         theme_style = vim.o.background
@@ -52,6 +55,7 @@ local function init(theme_style, template_path)
         return
     end
 
+    if not template_path or template_path == "" then return end
     event:start(template_path, {
         watch_entry = true,
         stat = true,
@@ -131,9 +135,9 @@ function M.init()
         return
     end
 
-    local template_path = ""
+    local template_path
     for _, theme_style in pairs({ "dark", "light" }) do
-        local metadata = Palette.palette_metadata[theme_style]
+        local metadata = Palette.palette_metadata[theme_style] --[[@as Neopywal.lib.palette.palette_metadata-fields]]
         if metadata.file_exists and not metadata.is_requireable then
             template_path = metadata.filepath
             init(theme_style, template_path)

@@ -1,6 +1,6 @@
----@diagnostic disable: undefined-field, undefined-global
 vim.uv = vim.uv or vim.loop
-local cwd = vim.uv.cwd()
+local cwd = vim.uv.cwd() or ""
+assert(cwd ~= nil and cwd ~= "", "Ok, wtf?")
 
 local path_sep = jit and (jit.os == "Windows" and "\\" or "/")
     or package.config:sub(1, 1)
@@ -45,6 +45,5 @@ local status, error = pcall(function()
     vim.cmd.colorscheme("neopywal")
 end)
 
----@diagnostic disable-next-line: unnecessary-if
 if error then print(error) end
 vim.cmd(status and "0cq" or "1cq")

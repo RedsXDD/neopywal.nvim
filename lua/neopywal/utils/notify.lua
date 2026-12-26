@@ -19,11 +19,11 @@ end
 ---@param msg string|string[]
 ---@param level integer
 function M.notify(msg, level)
-    if not should_notify(level) then return end
+    if not should_notify(tostring(level)) then return end
 
     if type(msg) == "table" then
         msg = table.concat(
-            vim.tbl_filter(function(line) return line or false end, msg),
+            vim.tbl_filter(function(line) return line ~= nil end, msg),
             "\n"
         )
     end

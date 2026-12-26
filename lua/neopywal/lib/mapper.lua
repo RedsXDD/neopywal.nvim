@@ -24,8 +24,8 @@ function M.get(theme_style)
     end
 
     local _O, _C, _U = O, C, U -- Borrowing global variables (setfenv doesn't work with require)
-    O = require("neopywal.lib.config").options
     C = require("neopywal.lib.palette").get(theme_style)
+    O = require("neopywal.lib.config").options
     U = require("neopywal.utils.color")
 
     -- Get highlights for enabled fileformats.
@@ -44,7 +44,7 @@ function M.get(theme_style)
                 couldnt_load("fileformat", fileformat)
             else
                 fileformats =
-                    vim.tbl_deep_extend("force", fileformats, module.get())
+                    vim.tbl_deep_extend("force", fileformats, module.get()) --[[@as table]]
             end
         end
     end
@@ -83,7 +83,7 @@ function M.get(theme_style)
             if not has_module then
                 couldnt_load("plugin", plugin_name)
             else
-                plugins = vim.tbl_deep_extend("force", plugins, module.get())
+                plugins = vim.tbl_deep_extend("force", plugins, module.get()) --[[@as table]]
             end
         end
     end
@@ -113,13 +113,28 @@ function M.get(theme_style)
     theme.plugins = plugins
     theme.custom_highlights = vim.tbl_deep_extend(
         "keep",
-        type(custom_highlights[theme_style]) == "function"
-                and custom_highlights[theme_style](C)
-            or custom_highlights[theme_style]
-            or {},
-        type(custom_highlights.all) == "function" and custom_highlights.all(C)
-            or custom_highlights.all
-            or {}
+
+        ---@return table
+        (function()
+            if type(custom_highlights[theme_style]) == "function" then
+                return custom_highlights[theme_style](C)
+            elseif custom_highlights[theme_style] ~= nil then
+                return custom_highlights[theme_style]
+            else
+                return {}
+            end
+        end)(),
+
+        ---@return table
+        (function()
+            if type(custom_highlights.all) == "function" then
+                return custom_highlights.all(C)
+            elseif custom_highlights.all ~= nil then
+                return custom_highlights.all
+            else
+                return {}
+            end
+        end)()
     )
 
     O, C, U = _O, _C, _U -- Returning global variables

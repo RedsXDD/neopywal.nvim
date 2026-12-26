@@ -2,26 +2,28 @@ local M = {}
 
 ---@return NeopywalAlias.basic_module.get
 function M.get()
+    ---@type Neopywal.lib.config.options.plugins.mini.snippets
+    local snippets = O.plugins.mini.snippets or {}
     return {
         MiniSnippetsCurrent = {
             sp = C.warn,
-            styles = O.plugins.mini.snippets.style or {},
+            styles = snippets.style or {},
         },
         MiniSnippetsCurrentReplace = {
             sp = C.color1,
-            styles = O.plugins.mini.snippets.style or {},
+            styles = snippets.style or {},
         },
         MiniSnippetsFinal = {
             sp = C.color2,
-            styles = O.plugins.mini.snippets.style or {},
+            styles = snippets.style or {},
         },
         MiniSnippetsUnvisited = {
             sp = C.color6,
-            styles = O.plugins.mini.snippets.style or {},
+            styles = snippets.style or {},
         },
         MiniSnippetsVisited = {
             sp = C.color4,
-            styles = O.plugins.mini.snippets.style or {},
+            styles = snippets.style or {},
         },
     }
 end

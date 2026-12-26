@@ -2,7 +2,9 @@ local M = {}
 
 ---@return NeopywalAlias.basic_module.get
 function M.get()
-    local color = O.plugins.dropbar.colored_text
+    ---@type Neopywal.lib.config.options.plugins.dropbar
+    local dropbar = O.plugins.dropbar or {}
+    local color = dropbar.colored_text
 
     local kinds = require("neopywal.utils.kinds").get()
     kinds = vim.tbl_deep_extend("keep", kinds, {

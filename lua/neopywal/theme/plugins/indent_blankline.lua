@@ -2,8 +2,15 @@ local M = {}
 
 ---@return NeopywalAlias.basic_module.get
 function M.get()
-    local scope_color = O.plugins.indent_blankline.scope_color
+    ---@type Neopywal.lib.config.options.plugins.indent_blankline
+    local indent_blankline = O.plugins.indent_blankline or {}
+    local scope_color = indent_blankline.scope_color or ""
     if type(scope_color) == "function" then scope_color = scope_color(C) end
+    assert(
+        type(scope_color) == "string",
+        'Must return value of type `string` from require("neopywal").setup({ plugins = { indent_blankline = { scope_color = fn(C) } } })'
+    )
+
     scope_color =
         require("neopywal.utils.color").validate(scope_color, C.comment)
 
@@ -12,7 +19,7 @@ function M.get()
         IblScope = { link = "IblIndent" },
     }
 
-    if O.plugins.indent_blankline.colored_indent_levels then
+    if indent_blankline.colored_indent_levels then
         highlights["RainbowRed"] = { fg = C.color1, blend = 0 }
         highlights["RainbowYellow"] = { fg = C.color3, blend = 0 }
         highlights["RainbowBlue"] = { fg = C.color4, blend = 0 }

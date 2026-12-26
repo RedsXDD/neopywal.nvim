@@ -2,8 +2,10 @@ local M = {}
 
 ---@return NeopywalAlias.basic_module.get
 function M.get()
-    return O.plugins.telescope.style ~= nil
-            and string.lower(O.plugins.telescope.style) == "nvchad"
+    ---@type Neopywal.lib.config.options.plugins.telescope
+    local telescope = O.plugins.telescope or {}
+    return telescope.style ~= nil
+            and string.lower(telescope.style) == "nvchad"
             and not O.transparent_background
             and {
                 TelescopeBorder = {

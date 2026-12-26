@@ -42,9 +42,9 @@ hsluv.get_bounds = function(l)
     end
 
     for i = 1, 3 do
-        local m1 = hsluv.m[i][1]
-        local m2 = hsluv.m[i][2]
-        local m3 = hsluv.m[i][3]
+        local m1 = (hsluv.m[i] ~= nil and hsluv.m[i][1]) or 0
+        local m2 = (hsluv.m[i] ~= nil and hsluv.m[i][2]) or 0
+        local m3 = (hsluv.m[i] ~= nil and hsluv.m[i][3]) or 0
 
         for t = 0, 1 do
             local top1 = (284517 * m1 - 94839 * m3) * sub2
@@ -87,7 +87,7 @@ end
 hsluv.dot_product = function(a, b)
     local sum = 0
     for i = 1, 3 do
-        sum = sum + a[i] * b[i]
+        sum = (sum + a[i] * b[i]) --[[@as integer]]
     end
     return sum
 end
@@ -184,6 +184,7 @@ hsluv.luv_to_lch = function(tuple)
     if C < 0.00000001 then
         H = 0
     else
+        math.atan2 = math.atan2 or math.atan
         H = math.atan2(V, U) * 180.0 / 3.1415926535897932
         if H < 0 then H = 360 + H end
     end
@@ -242,8 +243,18 @@ hsluv.rgb_to_hex = function(tuple)
         local digit2 = math.fmod(c, 16)
         local x = (c - digit2) / 16
         local digit1 = math.floor(x)
-        h = h .. string.sub(hsluv.hexChars, digit1 + 1, digit1 + 1)
-        h = h .. string.sub(hsluv.hexChars, digit2 + 1, digit2 + 1)
+        h = h
+            .. string.sub(
+                hsluv.hexChars,
+                (digit1 + 1) --[[@as integer]],
+                (digit1 + 1) --[[@as integer]]
+            )
+        h = h
+            .. string.sub(
+                hsluv.hexChars,
+                (digit2 + 1) --[[@as integer]],
+                (digit2 + 1) --[[@as integer]]
+            )
     end
     return h
 end
@@ -254,8 +265,8 @@ hsluv.hex_to_rgb = function(hex)
     for i = 0, 2 do
         local char1 = string.sub(hex, i * 2 + 2, i * 2 + 2)
         local char2 = string.sub(hex, i * 2 + 3, i * 2 + 3)
-        local digit1 = string.find(hsluv.hexChars, char1) - 1
-        local digit2 = string.find(hsluv.hexChars, char2) - 1
+        local digit1 = (string.find(hsluv.hexChars, char1) or 1) - 1
+        local digit2 = (string.find(hsluv.hexChars, char2) or 1) - 1
         ret[i + 1] = (digit1 * 16 + digit2) / 255.0
     end
     return ret

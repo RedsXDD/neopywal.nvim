@@ -4,9 +4,10 @@
 ---@as Neopywal.theme.plugins.feline
 local M = {}
 
+---@diagnostic disable-next-line: unresolved-require
+local lsp = require("feline.providers.lsp")
 local C = require("neopywal.lib.palette").get()
 local U = require("neopywal.utils.color")
-local lsp = require("feline.providers.lsp")
 
 M.default_options = {
     assets = {
@@ -74,11 +75,12 @@ M.options = M.default_options
 
 ---@param user_config? Neopywal.theme.plugins.feline.options
 function M.setup(user_config)
-    user_config = user_config or {}
+    user_config = user_config or {} --[[@as Neopywal.theme.plugins.feline.options]]
     M.options = vim.tbl_deep_extend("keep", user_config, M.default_options)
 end
 
 function M.get()
+    vim.uv = vim.uv or vim.loop
     if require("neopywal.lib.config").options.transparent_background then
         M.options.sett.bkg = "NONE"
     end
@@ -112,7 +114,7 @@ function M.get()
     end
 
     local is_lsp_in_excluded_list = function(lsp_name)
-        for _, excluded_lsp in ipairs(M.options.view.lsp.exclude_lsp_names) do
+        for _, excluded_lsp in ipairs(view.lsp.exclude_lsp_names) do
             if lsp_name == excluded_lsp then return true end
         end
         return false
@@ -325,9 +327,14 @@ function M.get()
     --: }}}
     --: Lazy.nvim Updates {{{
     components.active[1][14] = {
-        provider = function() return require("lazy.status").updates() end,
+        provider = function()
+            return
+                ---@diagnostic disable-next-line: unresolved-require
+                require("lazy.status").updates()
+        end,
         enabled = function()
             if sett.show_lazy_updates and pcall(require, "lazy") then
+                ---@diagnostic disable-next-line: unresolved-require
                 return require("lazy.status").has_updates()
             else
                 return false
@@ -365,8 +372,7 @@ function M.get()
                     "",
                     "",
                 }
-                ---@diagnostic disable-next-line: undefined-field
-                local ms = vim.loop.hrtime() / 1000000
+                local ms = vim.uv.hrtime() / 1000000
                 local frame = math.floor(ms / 120) % #spinners
 
                 if percentage >= 70 then

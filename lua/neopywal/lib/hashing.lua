@@ -2,7 +2,7 @@ local M = {}
 
 -- Use the bxor/lshift functions inside Neovim's builtin bit/bit32 library tables.
 -- If neither exist use the functions on lib/bit.lua.
----@diagnostic disable-next-line: undefined-global
+---@diagnostic disable-next-line: undefined-global, access-invisible
 local B = bit or bit32 or require("neopywal.lib.bit")
 
 -- djb2, https://theartincode.stanis.me/008-djb2/

@@ -2,15 +2,26 @@ local M = {}
 
 ---@return NeopywalAlias.basic_module.get
 function M.get()
-    local scope_color = O.plugins.snacks.scope_color
+    ---@type Neopywal.lib.config.options.plugins.snacks
+    local snacks = O.plugins.snacks or {}
+    local scope_color = snacks.scope_color or ""
     if type(scope_color) == "function" then scope_color = scope_color(C) end
+    assert(
+        type(scope_color) == "string",
+        'Must return value of type `string` from require("neopywal").setup({ plugins = { snacks = { scope_color = fn(C) } } })'
+    )
     scope_color =
         require("neopywal.utils.color").validate(scope_color, C.comment)
 
-    local current_scope_color = O.plugins.snacks.current_scope_color
+    local current_scope_color = snacks.current_scope_color or ""
     if type(current_scope_color) == "function" then
         current_scope_color = current_scope_color(C)
     end
+    assert(
+        type(current_scope_color) == "string",
+        'Must return value of type `string` from require("neopywal").setup({ plugins = { snacks = { current_scope_color = fn(C) } } })'
+    )
+
     current_scope_color =
         require("neopywal.utils.color").validate(current_scope_color, C.color4)
 
@@ -107,8 +118,8 @@ function M.get()
         SnacksNotifierFooterDebug = { link = "DiagnosticUnnecessary" },
     }
 
-    hl = O.plugins.snacks.style ~= nil
-            and string.lower(O.plugins.snacks.style) == "nvchad"
+    hl = snacks.style ~= nil
+            and string.lower(snacks.style) == "nvchad"
             and not O.transparent_background
             and vim.tbl_deep_extend("force", hl, {
                 SnacksPickerBorder = {
@@ -123,7 +134,7 @@ function M.get()
                     bg = C.cursorline,
                     fg = C.cursorline,
                 },
-            })
+            }) --[[@as NeopywalAlias.basic_module.get]]
         or hl
 
     for i, color in ipairs(require("neopywal.utils.rainbow").get()) do

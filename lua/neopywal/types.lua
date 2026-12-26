@@ -1,23 +1,71 @@
 --- vim:fileencoding=utf-8:foldmethod=marker:foldenable
 --- Boilerplate {{{
+---@class Neopywal.valid_cterm_highlights
+---@field altfont? boolean
+---@field blink? boolean
+---@field bold? boolean
+---@field conceal? boolean
+---@field dim? boolean
+---@field italic? boolean
+---@field nocombine? boolean
+---@field overline? boolean
+---@field reverse? boolean
+---@field standout? boolean
+---@field strikethrough? boolean
+---@field undercurl? boolean
+---@field underdashed? boolean
+---@field underdotted? boolean
+---@field underdouble? boolean
+---@field underline? boolean
+
 ---@class Neopywal.valid_highlights
----@field bg? string
----@field blend? number
----@field ctermbg? string
----@field ctermfg? string
----@field fg? string
+---@field altfont? boolean
+---@field background? integer|string
+---@field bg? integer|string
+---@field bg_indexed? boolean
+---@field blend? integer
+---@field blink? boolean
+---@field bold? boolean
+---@field conceal? boolean
+---@field cterm? Neopywal.valid_cterm_highlights
+---@field ctermbg? integer|string
+---@field ctermfg? integer|string
+---@field default? boolean
+---@field dim? boolean
+---@field fallback? boolean
+---@field fg? integer|string
+---@field fg_indexed? boolean
 ---@field font? string
+---@field force? boolean
+---@field foreground? integer|string
+---@field italic? boolean
+---@field link? integer|string
+---@field link_global? integer|string
+---@field nocombine? boolean
+---@field overline? boolean
+---@field reverse? boolean
+---@field sp? integer|string
+---@field special? integer|string
+---@field standout? boolean
+---@field strikethrough? boolean
+---@field undercurl? boolean
+---@field underdashed? boolean
+---@field underdotted? boolean
+---@field underdouble? boolean
+---@field underline? boolean
+---@field update? boolean
+---@field url? string
 ---@field gui? NeopywalAlias.highlight_styles[]
 ---@field guibg? string
 ---@field guifg? string
 ---@field guisp? string
----@field link? string
----@field style? NeopywalAlias.highlight_styles[]
+---@field styles? NeopywalAlias.highlight_styles[]
 
+---@alias NeopywalAlias.C_as_fun_param Neopywal.palette | Neopywal.minimal_palette | table<NeopywalAlias.valid_colors, string>
 ---@alias NeopywalAlias.theme_styles "dark" | "light"
 ---@alias NeopywalAlias.basic_module boolean | { enabled: boolean }
----@alias NeopywalAlias.basic_module.get { [string]: table<Neopywal.valid_highlights> }
----@alias NeopywalAlias.valid_color_options string<string<NeopywalAlias.valid_colors[]> | fun(C: table<NeopywalAlias.valid_colors[]>?): NeopywalAlias.valid_colors[]? | "">
+---@alias NeopywalAlias.basic_module.get table<string, Neopywal.valid_highlights>
+---@alias NeopywalAlias.valid_color_options string<string<NeopywalAlias.valid_colors[]> | fun(C?: NeopywalAlias.C_as_fun_param): NeopywalAlias.valid_colors[]? | "">
 ---@alias NeopywalAlias.highlight_styles
 ---| "bold"
 ---| "underline"
@@ -31,6 +79,10 @@
 ---| "italic"
 ---| "standout"
 ---| "altfont"
+---| "dim"
+---| "blink"
+---| "conceal"
+---| "overline"
 ---| "nocombine"
 ---| "NONE"
 
@@ -191,29 +243,26 @@
 ---@field delimiter string
 ---@field specialcomment string
 -- }}}
+-- NeopywalAlias.get_colors.extra_colors {{{
+---@alias NeopywalAlias.get_colors.extra_colors Neopywal.lib.config.options.custom_colors | fun(C?: NeopywalAlias.C_as_fun_param): { [string]: string }
+-- }}}
 ---@class Neopywal{{{
 ---@field load fun(theme_style?: NeopywalAlias.theme_styles)
 ---@field setup fun(user_config?: Neopywal.lib.config.options)
----@field get_colors fun(
----    theme_style?: NeopywalAlias.theme_styles,
----    minimal_palette?: boolean,
----    extra_colors?: Neopywal.lib.config.options.custom_colors | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: string }): Neopywal.palette
+---@field get_colors fun(theme_style?: NeopywalAlias.theme_styles, minimal_palette?: boolean, extra_colors?: NeopywalAlias.get_colors.extra_colors): Neopywal.palette | Neopywal.minimal_palette
 -- }}}
 ---@class Neopywal.lib.compiler{{{
 ---@field compile fun()
 ---@field recompile fun(notify?: boolean)
 -- }}}
 ---@class Neopywal.lib.palette{{{
----@field palette_metadate Neopywal.lib.palette.palette_metadata
+---@field palette_metadata Neopywal.lib.palette.palette_metadata
 ---@field did_setup boolean
 ---@field default_options Neopywal.lib.palette.options
 ---@field options Neopywal.lib.palette.options
 ---@field getftime fun(): Neopywal.lib.palette.getftime
 ---@field setup fun(config?: Neopywal.lib.palette.options)
----@field get fun(
----    theme_style?: NeopywalAlias.theme_styles,
----    minimal_palette?: boolean,
----    extra_colors?: Neopywal.lib.config.options.custom_colors | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: string }): Neopywal.palette
+---@field get fun(theme_style?: NeopywalAlias.theme_styles, minimal_palette?: boolean, extra_colors?: NeopywalAlias.get_colors.extra_colors): Neopywal.palette | Neopywal.minimal_palette
 
 ---@class Neopywal.lib.palette.options
 ---@field use_palette Neopywal.lib.config.options.use_palette
@@ -272,24 +321,22 @@
 ---@field no_undercurl? boolean
 ---@field no_strikethrough? boolean
 ---@field styles? Neopywal.lib.config.options.styles
----@field custom_colors? Neopywal.lib.config.options.custom_colors
----| fun(C?: table<NeopywalAlias.valid_colors[]>): Neopywal.lib.config.options.custom_colors
----@field custom_highlights? Neopywal.lib.config.options.custom_highlights
----| fun(C?: table<NeopywalAlias.valid_colors[]>): Neopywal.lib.config.options.custom_highlights
+---@field custom_colors? Neopywal.lib.config.options.custom_colors | fun(C?: NeopywalAlias.C_as_fun_param): Neopywal.lib.config.options.custom_colors
+---@field custom_highlights? Neopywal.lib.config.options.custom_highlights | fun(C?: NeopywalAlias.C_as_fun_param): Neopywal.lib.config.options.custom_highlights
 ---@field default_fileformats? boolean
 ---@field default_plugins? boolean
 ---@field fileformats? Neopywal.lib.config.options.fileformats
 ---@field plugins? Neopywal.lib.config.options.plugins
 -- }}}
 ---@class Neopywal.lib.config.options.custom_highlights{{{
----@field all? { [string]: Neopywal.valid_highlights } | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: Neopywal.valid_highlights }
----@field dark? { [string]: Neopywal.valid_highlights } | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: Neopywal.valid_highlights }
----@field light? { [string]: Neopywal.valid_highlights } | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: Neopywal.valid_highlights }
+---@field all? { [string]: Neopywal.valid_highlights } | fun(C?: NeopywalAlias.C_as_fun_param): { [string]: Neopywal.valid_highlights }
+---@field dark? { [string]: Neopywal.valid_highlights } | fun(C?: NeopywalAlias.C_as_fun_param): { [string]: Neopywal.valid_highlights }
+---@field light? { [string]: Neopywal.valid_highlights } | fun(C?: NeopywalAlias.C_as_fun_param): { [string]: Neopywal.valid_highlights }
 -- }}}
 ---@class Neopywal.lib.config.options.custom_colors{{{
----@field all? { [string]: string } | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: string }
----@field dark? { [string]: string } | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: string }
----@field light? { [string]: string } | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: string }
+---@field all? { [string]: string } | fun(C?: NeopywalAlias.C_as_fun_param): { [string]: string }
+---@field dark? { [string]: string } | fun(C?: NeopywalAlias.C_as_fun_param): { [string]: string }
+---@field light? { [string]: string } | fun(C?: NeopywalAlias.C_as_fun_param): { [string]: string }
 -- }}}
 ---@class Neopywal.lib.config.options.use_palette{{{
 ---@field dark? string
@@ -647,7 +694,7 @@
 ---@field basename_style? NeopywalAlias.highlight_styles[]
 ---@field context_style? NeopywalAlias.highlight_styles[]
 ---@field dirname_style? NeopywalAlias.highlight_styles[]
----@field theme? { [string]: string } | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: string }
+---@field theme? { [string]: string } | fun(C?: NeopywalAlias.C_as_fun_param): { [string]: string }
 -- }}}
 ---@class Neopywal.theme.plugins.feline{{{
 ---@field default_options Neopywal.theme.plugins.feline.options
@@ -661,7 +708,7 @@
 ---@field view? Neopywal.theme.plugins.feline.options.view
 ---@field mode_colors table<string, table<string<NeopywalAlias.valid_feline_mode_colors>, string<NeopywalAlias.valid_colors>>>
 -- }}}
--- {{{
+-- NeopywalAlias.valid_feline_mode_colors {{{
 ---@alias NeopywalAlias.valid_feline_mode_colors
 ---| "NORMAL"
 ---| "N-PENDING"

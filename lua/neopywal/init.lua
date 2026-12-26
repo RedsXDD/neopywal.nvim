@@ -3,13 +3,13 @@ local M = {}
 local Config = require("neopywal.lib.config")
 M.setup = Config.setup
 
----@return Neopywal.palette
+---@return Neopywal.palette | Neopywal.minimal_palette
 ---@param theme_style? NeopywalAlias.theme_styles
 ---@param minimal_palette? boolean
----@param extra_colors? Neopywal.lib.config.options.custom_colors | fun(C?: table<NeopywalAlias.valid_colors[]>): { [string]: string }
+---@param extra_colors? NeopywalAlias.get_colors.extra_colors
 function M.get_colors(theme_style, minimal_palette, extra_colors)
     local Palette = require("neopywal.lib.palette")
-    return Palette.get(theme_style, minimal_palette, extra_colors) --[[@as Neopywal.palette]]
+    return Palette.get(theme_style, minimal_palette, extra_colors)
 end
 
 local lock = false -- Avoid g:colors_name reloading
@@ -18,6 +18,7 @@ local did_commands = false
 ---@param theme_style? NeopywalAlias.theme_styles
 function M.load(theme_style)
     if lock then return end
+
     if not Config.did_setup then Config.setup() end
     if did_load then
         for name, _ in pairs(package.loaded) do

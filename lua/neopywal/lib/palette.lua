@@ -1,5 +1,15 @@
----@as Neopywal.lib.palette
-local M = {}
+local M = {
+    palette_metadata = { dark = {}, light = {} },
+    default_options = {
+        use_palette = {
+            dark = "pywal",
+            light = "pywal",
+        },
+        custom_colors = {} --[[@as Neopywal.lib.config.options.custom_colors]],
+    },
+}
+M.options = M.default_options
+
 local is_kitty = vim.env.KITTY_WINDOW_ID and true or false
 local path_sep = jit and (jit.os == "Windows" and "\\" or "/")
     or package.config:sub(1, 1)
@@ -27,25 +37,14 @@ local fallback_p = {
     color15 = "#a6adc8",
 }
 
-M.palette_metadata = { dark = {}, light = {} }
-M.default_options = {
-    use_palette = {
-        dark = "pywal",
-        light = "pywal",
-    },
-    custom_colors = {},
-}
-M.options = M.default_options
-
 ---@return Neopywal.lib.palette.getftime
 function M.getftime()
-    if not M.did_setup then M.setup() end
     local ftime = { dark = 0, light = 0 }
 
     for _, theme_style in ipairs({ "dark", "light" }) do
-        local metadata = M.palette_metadata[theme_style]
+        local metadata = M.palette_metadata[theme_style] --[[@as Neopywal.lib.palette.palette_metadata-fields]]
         if metadata.file_exists and not metadata.is_requireable then
-            ftime[theme_style] = vim.fn.getftime(metadata.filepath)
+            ftime[theme_style] = vim.fn.getftime(metadata.filepath or "")
         end
     end
 
@@ -55,27 +54,26 @@ end
 ---@return Neopywal.minimal_palette
 ---@param theme_style? NeopywalAlias.theme_styles
 local function get_minpalette(theme_style)
-    if not M.did_setup then M.setup() end
     if not theme_style or theme_style ~= "dark" and theme_style ~= "light" then
         theme_style = vim.o.background
     end
 
     -- The gotos statements require me to declare the variables first, weird ...
     local is_sourceable, error_msg
-    if not M.palette_metadata[theme_style].file_exists then
+    local metadata = M.palette_metadata[theme_style] --[[@as Neopywal.lib.palette.palette_metadata-fields]]
+    if not metadata.file_exists then
         local Notify = require("neopywal.utils.notify")
         Notify.error(
             string.format(
                 "Colorscheme file '%s' could not be found, falling back to the builtin colorscheme.",
-                M.palette_metadata[theme_style].filepath
+                metadata.filepath
             )
         )
         goto return_palette
     end
 
-    if M.palette_metadata[theme_style].is_requireable then
-        local could_require, file =
-            pcall(require, M.palette_metadata[theme_style].filepath)
+    if metadata.is_requireable then
+        local could_require, file = pcall(require, metadata.filepath or "")
         if could_require and file.get and type(file.get) == "function" then
             file.get()
         end
@@ -83,8 +81,7 @@ local function get_minpalette(theme_style)
     end
 
     ---@diagnostic disable-next-line: param-type-mismatch
-    is_sourceable, error_msg =
-        pcall(vim.cmd, "source " .. M.palette_metadata[theme_style].filepath)
+    is_sourceable, error_msg = pcall(vim.cmd, "source " .. metadata.filepath)
     if not is_sourceable then
         local Notify = require("neopywal.utils.notify")
         Notify.error(string.format(
@@ -92,7 +89,7 @@ local function get_minpalette(theme_style)
 Unable to load the colorscheme file '%s', falling back to the builtin colorscheme.
 Below is the error message that we captured:
 %s]],
-            M.palette_metadata[theme_style].filepath,
+            metadata.filepath,
             error_msg
         ))
     end
@@ -100,8 +97,7 @@ Below is the error message that we captured:
     -- Use fallback colors if template file couldn't be loaded.
     ::return_palette::
     local ret = {}
-    local is_hellwal = M.palette_metadata[theme_style].is_hellwal
-        or vim.g.hellwal_background ~= nil
+    local is_hellwal = metadata.is_hellwal or vim.g.hellwal_background ~= nil
     for name, fallback in pairs(fallback_p) do
         local source_name = name
         if is_hellwal then source_name = name:match("^color(%d+)$") or name end
@@ -162,10 +158,10 @@ Below is the error message that we captured:
 end
 
 M.did_setup = false
----@param config Neopywal.lib.palette.options?
+---@param config? Neopywal.lib.palette.options
 function M.setup(config)
-    config = config or {}
-    M.options = vim.tbl_deep_extend("keep", config, M.default_options)
+    config = config or {} --[[@as Neopywal.lib.palette.options]]
+    M.options = vim.tbl_deep_extend("keep", config, M.default_options) --[[@as Neopywal.lib.palette.options]]
 
     if type(M.options.use_palette) == "function" then
         M.options.use_palette = M.options.use_palette()
@@ -222,8 +218,10 @@ function M.setup(config)
         ["tomorrow-night"] = true,
     }
 
-    local metadata = { dark = {}, light = {} }
-    for theme_style, value in pairs(M.options.use_palette) do
+    local metadata = { dark = {}, light = {} } --[[@as Neopywal.lib.palette.palette_metadata]]
+    for theme_style, value in
+        pairs(M.options.use_palette --[[@as table]])
+    do
         if theme_style == "dark" or theme_style == "light" then
             local filepath = program_palette_map[value]
                 or builtin_palette_map[value] and "neopywal.palettes." .. value
@@ -238,9 +236,9 @@ function M.setup(config)
             if metadata[theme_style].is_requireable then
                 metadata[theme_style].file_exists = true
             else
-                if vim.fn.filereadable(filepath) then
-                    metadata[theme_style].file_exists = true
-                end
+                metadata[theme_style].file_exists = vim.fn.filereadable(
+                    filepath
+                ) ~= 0
             end
 
             M.palette_metadata[theme_style] = metadata[theme_style]
@@ -254,9 +252,8 @@ end
 ---@return Neopywal.palette | Neopywal.minimal_palette
 ---@param theme_style? NeopywalAlias.theme_styles
 ---@param minimal_palette? boolean
----@param extra_colors? Neopywal.lib.config.options.custom_colors | fun(C: table<NeopywalAlias.valid_colors[]>?): { [string]: string }
+---@param extra_colors? NeopywalAlias.get_colors.extra_colors
 function M.get(theme_style, minimal_palette, extra_colors)
-    if not M.did_setup then M.setup() end
     if not theme_style or theme_style ~= "dark" and theme_style ~= "light" then
         theme_style = vim.o.background
     end
@@ -284,27 +281,55 @@ function M.get(theme_style, minimal_palette, extra_colors)
     if type(custom_colors) == "function" then
         custom_colors = custom_colors(C)
     end
-    ---@cast extra_colors table
+
     extra_colors = vim.tbl_deep_extend(
         "keep",
 
         -- Handle extra_colors function paramater.
-        type(extra_colors[theme_style]) == "function"
-                and extra_colors[theme_style](C)
-            or extra_colors[theme_style]
-            or {},
-        type(extra_colors.all) == "function" and extra_colors.all(C)
-            or extra_colors.all
-            or {},
+        ---@return table
+        (function()
+            if type(extra_colors[theme_style]) == "function" then
+                return extra_colors[theme_style](C)
+            elseif extra_colors[theme_style] ~= nil then
+                return extra_colors[theme_style] --[[@as table]]
+            else
+                return {}
+            end
+        end)(),
+
+        ---@return table
+        (function()
+            if type(extra_colors.all) == "function" then
+                return extra_colors.all(C)
+            elseif extra_colors.all ~= nil then
+                return extra_colors.all --[[@as table]]
+            else
+                return {}
+            end
+        end)(),
 
         -- Handle M.options.custom_colors table
-        type(custom_colors[theme_style]) == "function"
-                and custom_colors[theme_style](C)
-            or custom_colors[theme_style]
-            or {},
-        type(custom_colors.all) == "function" and custom_colors.all(C)
-            or custom_colors.all
-            or {}
+        ---@return table
+        (function()
+            if type(custom_colors[theme_style]) == "function" then
+                return custom_colors[theme_style](C)
+            elseif custom_colors[theme_style] ~= nil then
+                return custom_colors[theme_style]
+            else
+                return {}
+            end
+        end)(),
+
+        ---@return table
+        (function()
+            if type(custom_colors.all) == "function" then
+                return custom_colors.all(C)
+            elseif custom_colors.all ~= nil then
+                return custom_colors.all
+            else
+                return {}
+            end
+        end)()
     )
 
     local U = require("neopywal.utils.color")
@@ -372,8 +397,12 @@ function M.get(theme_style, minimal_palette, extra_colors)
         specialcomment = C.color8, -- special things inside a comment.
     }
 
-    ---@diagnostic disable-next-line: return-type-mismatch
-    return vim.tbl_deep_extend("keep", extra_colors, extra_palette, C)
+    return vim.tbl_deep_extend(
+        "keep",
+        extra_colors --[[@as table]],
+        extra_palette,
+        C --[[@as Neopywal.minimal_palette]]
+    ) --[[@as Neopywal.palette]]
 end
 
 return M

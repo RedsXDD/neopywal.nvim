@@ -41,9 +41,11 @@ end
 ---@param dark_theme Neopywal.minimal_palette
 function M.convert_dark2light_theme(dark_theme)
     local dark = dark_theme
-    local palette = {
+    local palette = { --[[@as Neopywal.minimal_palette]]
+        none = "NONE",
         background = U.invert(dark.background),
         foreground = U.invert(dark.foreground),
+        cursor = U.invert(dark.cursor),
         color0 = U.invert(dark.color0),
         color1 = U.invert(dark.color1),
         color4 = U.invert(dark.color4),

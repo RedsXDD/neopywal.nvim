@@ -1,6 +1,6 @@
 local M = {}
 
----@return { [string]: string<Neopywal.palette> }
+---@return table<string, string>
 function M.get()
     return {
         terminal_color_0 = C.color0,
