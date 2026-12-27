@@ -4,7 +4,7 @@ local M = {}
 function M.get()
     return {
         -- builtin: http://www.drchip.org/astronaut/vim/index.html#SYNTAX_SH:
-        shRange = { fg = C.foreground },
+        shRange = { fg = C.info },
         shOption = { link = "Special" },
         shQuote = { link = "String" },
         shVariable = { link = "Variable" },
