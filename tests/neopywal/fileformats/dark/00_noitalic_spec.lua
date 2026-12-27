@@ -3,6 +3,7 @@
 
 ---@diagnostic disable: undefined-global, undefined-field
 vim.g.neopywal_debug = true
+local theme_style = "dark"
 local Neopywal = require("neopywal")
 local Config = require("neopywal.lib.config")
 local Palette = require("neopywal.lib.palette")
@@ -37,9 +38,8 @@ end
 
 ---@return function
 ---@param fileformat string
----@param theme_style "dark" | "light"
-local function define_test(theme_style, fileformat)
-    local style = "undercurl"
+local function define_test(fileformat)
+    local style = "italic"
     return it(
         string.format(
             '"%s" respects O.no_%s on %s theme variant',
@@ -92,7 +92,6 @@ describe("fileformat", function()
     before_each(reset)
     local fs = Config.all_fileformats_enabled --[[@as table]]
     for fileformat in pairs(fs) do
-        define_test("dark", tostring(fileformat))
-        define_test("light", tostring(fileformat))
+        define_test(tostring(fileformat))
     end
 end)
