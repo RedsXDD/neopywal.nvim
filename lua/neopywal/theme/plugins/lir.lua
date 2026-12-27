@@ -10,7 +10,7 @@ function M.get()
         LirSymLink = { fg = C.color6 },
         LirEmptyDirText = { link = "Directory" },
         LirFloatCurdirWindowNormal = { fg = C.foreground },
-        LirFloatCurdirWindowDirName = { fg = C.color5, bold = true },
+        LirFloatCurdirWindowDirName = { fg = C.color5, styles = { "bold" } },
         LirFloatBorder = { link = "FloatBorder" },
         LirFloatCursorLine = { link = "CursorLine" },
         DevIconLirFolderNode = { link = "Directory" },

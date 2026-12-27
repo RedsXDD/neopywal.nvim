@@ -48,7 +48,7 @@ function M.get()
         DropBarHover = { link = "Visual" },
         DropBarMenuHoverEntry = { link = "DropBarMenuHover" },
         DropBarMenuHoverIcon = { reverse = true },
-        DropBarMenuHoverSymbol = { bold = true },
+        DropBarMenuHoverSymbol = { styles = { "bold" } },
         DropBarIconUISeparator = { fg = C.color8 },
         DropBarMenuCurrentContext = { link = "CursorLine" },
         DropBarMenuNormalFloat = { link = "NormalFloat" },

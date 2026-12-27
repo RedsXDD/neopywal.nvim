@@ -14,8 +14,8 @@ function M.get()
         FzfLuaBufNr = { fg = C.color3 },
         FzfLuaBufFlagCur = { fg = U.blend(C.color1, C.color3, 0.5) },
         FzfLuaBufFlagAlt = { fg = C.color4 },
-        FzfLuaTabTitle = { fg = C.color6, bold = true },
-        FzfLuaTabMarker = { fg = C.color3, bold = true },
+        FzfLuaTabTitle = { fg = C.color6, styles = { "bold" } },
+        FzfLuaTabMarker = { fg = C.color3, styles = { "bold" } },
         FzfLuaLiveSym = { fg = U.blend(C.color1, C.color3, 0.5) },
     }
 end
