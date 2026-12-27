@@ -66,6 +66,7 @@ function M.load(theme_style)
         if not vim.g.neopywal_disable_reloader then
             require("neopywal.lib.reloader").init()
         end
+
         if not did_commands then
             did_commands = true
             vim.api.nvim_create_user_command(
