@@ -3,14 +3,14 @@ local M = {}
 ---@return NeopywalAlias.basic_module.get
 function M.get()
     return {
-        gitcommitSummary = { fg = C.color1 },
-        gitcommitUntracked = { fg = C.color8 },
-        gitcommitDiscarded = { fg = C.color8 },
-        gitcommitSelected = { fg = C.color8 },
-        gitcommitUnmerged = { fg = C.color8 },
-        gitcommitOnBranch = { fg = C.color8 },
-        gitcommitArrow = { fg = C.color8 },
-        gitcommitFile = { fg = C.color2 },
+        gitcommitSummary = { fg = C.diff_removed },
+        gitcommitUntracked = { fg = C.diff_untracked },
+        gitcommitDiscarded = { fg = C.diff_untracked },
+        gitcommitSelected = { fg = C.diff_untracked },
+        gitcommitUnmerged = { fg = C.diff_untracked },
+        gitcommitOnBranch = { fg = C.diff_untracked },
+        gitcommitArrow = { fg = C.diff_untracked },
+        gitcommitFile = { fg = C.diff_added },
     }
 end
 
