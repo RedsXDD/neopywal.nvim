@@ -32,12 +32,12 @@ function M.get()
         SnacksWinBarNC = { bg = C.dim_bg, fg = C.comment },
         SnacksZenIcon = { fg = C.color4 },
         SnacksScratchDesc = {
-            bg = U.blend(C.foreground, C.background, 0.2),
+            bg = C.base16.base02,
             fg = C.foreground,
             styles = { "bold" },
         },
         SnacksScratchKey = {
-            bg = U.blend(C.color2, C.background, 0.2),
+            bg = U.blend(C.color2, C.background, U.dim_strength),
             fg = C.color2,
             styles = { "bold" },
         },
@@ -55,7 +55,7 @@ function M.get()
 
         -- Profiler.
         SnacksProfilerIconInfo = {
-            bg = U.blend(C.foreground, C.background, 0.2),
+            bg = C.base16.base02,
             fg = C.foreground,
         },
         SnacksProfilerBadgeInfo = {
@@ -81,7 +81,7 @@ function M.get()
         SnacksPickerTitle = { fg = C.color3 },
         SnacksPickerPrompt = { fg = C.color4, styles = { "bold" } },
         SnacksPickerListCursorLine = {
-            bg = U.blend(C.color4, C.background, 0.2),
+            bg = U.blend(C.color4, C.background, U.dim_strength),
             fg = C.color4,
         },
         SnacksPickerPreviewCursorLine = { link = "SnacksPickerListCursorLine" },

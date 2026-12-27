@@ -77,23 +77,23 @@ function M.get()
         z = { bg = mode_colors.normal, fg = C.background, gui = styles.z },
 
         b = {
-            bg = U.blend(C.color8, C.background, 0.5),
+            bg = C.lualine_b,
             fg = C.foreground,
             gui = styles.b,
         },
         y = {
-            bg = U.blend(C.color8, C.background, 0.5),
+            bg = C.lualine_b,
             fg = C.foreground,
             gui = styles.y,
         },
 
         c = {
-            bg = U.blend(C.color8, C.background, 0.3),
+            bg = C.lualine_c,
             fg = C.foreground,
             gui = styles.c,
         },
         x = {
-            bg = U.blend(C.color8, C.background, 0.3),
+            bg = C.lualine_c,
             fg = C.foreground,
             gui = styles.x,
         },
@@ -130,23 +130,23 @@ function M.get()
 
         b = {
             bg = neopywal.normal.b.bg,
-            fg = U.blend(C.color8, C.foreground, 0.25),
+            fg = U.blend(C.base16.base04, C.foreground, 0.5),
             gui = styles.b,
         },
         y = {
             bg = neopywal.normal.y.bg,
-            fg = U.blend(C.color8, C.foreground, 0.25),
+            fg = U.blend(C.base16.base04, C.foreground, 0.5),
             gui = styles.y,
         },
 
         c = {
             bg = neopywal.normal.c.bg,
-            fg = U.blend(C.color8, C.foreground, 0.25),
+            fg = U.blend(C.base16.base04, C.foreground, 0.5),
             gui = styles.c,
         },
         x = {
             bg = neopywal.normal.x.bg,
-            fg = U.blend(C.color8, C.foreground, 0.25),
+            fg = U.blend(C.base16.base04, C.foreground, 0.5),
             gui = styles.x,
         },
     }

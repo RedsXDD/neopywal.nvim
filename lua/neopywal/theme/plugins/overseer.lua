@@ -9,7 +9,7 @@ function M.get()
         OverseerSUCCESS = { fg = C.ok },
         OverseerCANCELED = { fg = C.warn },
         OverseerFAILURE = { fg = C.error },
-        OverseerComponent = { fg = U.blend(C.color1, C.color3, 0.5) },
+        OverseerComponent = { fg = C.base16.base09 },
         OverseerField = { fg = C.color2 },
         OverseerOutput = { fg = C.foreground },
         OverseerTask = { fg = C.color4 },

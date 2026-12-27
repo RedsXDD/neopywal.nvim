@@ -3,10 +3,10 @@ local M = {}
 ---@return NeopywalAlias.basic_module.get
 function M.get()
     local hl = {
-        Headline = { bg = U.blend(C.color8, C.background, 0.2) },
-        Dash = { fg = U.blend(C.color1, C.color3, 0.5) },
+        Headline = { bg = C.base16.base01 },
+        Dash = { fg = C.base16.base09 },
         Quote = { link = "Identifier" }, -- Links to "@markup.quote" => "Identifier".
-        CodeBlock = { bg = U.blend(C.color8, C.background, 0.2) },
+        CodeBlock = { bg = C.base16.base01 },
     }
 
     for i, color in ipairs(require("neopywal.utils.rainbow").get()) do

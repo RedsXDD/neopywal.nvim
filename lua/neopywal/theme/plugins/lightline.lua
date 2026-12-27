@@ -41,12 +41,12 @@ function M.get()
     neopywal.normal = {
         left = {
             { C.background, mode_colors.normal },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
-        middle = { { C.foreground, U.blend(C.color8, C.background, 0.3) } },
+        middle = { { C.foreground, C.lualine_c } },
         right = {
             { C.background, mode_colors.normal },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
         error = { { C.background, C.error } },
         warning = { { C.background, C.warn } },
@@ -55,76 +55,76 @@ function M.get()
     neopywal.visual = {
         left = {
             { C.background, mode_colors.visual },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
         right = {
             { C.background, mode_colors.visual },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
     }
 
     neopywal.insert = {
         left = {
             { C.background, mode_colors.insert },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
         right = {
             { C.background, mode_colors.insert },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
     }
 
     neopywal.command = {
         left = {
             { C.background, mode_colors.command },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
         right = {
             { C.background, mode_colors.command },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
     }
 
     neopywal.replace = {
         left = {
             { C.background, mode_colors.replace },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
         right = {
             { C.background, mode_colors.replace },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
     }
 
     neopywal.terminal = {
         left = {
             { C.background, mode_colors.terminal },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
         right = {
             { C.background, mode_colors.terminal },
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
         },
     }
 
     neopywal.inactive = {
         left = {
-            { mode_colors.normal, U.blend(C.color8, C.background, 0.5) },
-            { U.blend(C.color8, C.background, 0.5), C.foreground },
+            { mode_colors.normal, C.lualine_b },
+            { C.lualine_b, C.foreground },
         },
-        middle = { { C.foreground, U.blend(C.color8, C.background, 0.3) } },
+        middle = { { C.foreground, C.lualine_c } },
         right = {
-            { mode_colors.normal, U.blend(C.color8, C.background, 0.5) },
-            { C.foreground, U.blend(C.color8, C.background, 0.3) },
+            { mode_colors.normal, C.lualine_b },
+            { C.foreground, C.lualine_c },
         },
     }
 
     neopywal.tabline = {
         left = {
-            { C.foreground, U.blend(C.color8, C.background, 0.5) },
+            { C.foreground, C.lualine_b },
             { C.color8, C.background },
         },
-        middle = { { C.foreground, U.blend(C.color8, C.background, 0.3) } },
+        middle = { { C.foreground, C.lualine_c } },
         right = { { C.background, C.color1 } },
         tabsel = {
             { C.background, mode_colors.normal },

@@ -8,7 +8,7 @@ function M.get()
         MiniIconsCyan = { fg = C.color6 },
         MiniIconsGreen = { fg = C.color2 },
         MiniIconsGrey = { fg = C.color8 },
-        MiniIconsOrange = { fg = U.blend(C.color1, C.color3, 0.5) },
+        MiniIconsOrange = { fg = C.base16.base09 },
         MiniIconsPurple = { fg = C.color5 },
         MiniIconsRed = { fg = C.color1 },
         MiniIconsYellow = { fg = C.color3 },

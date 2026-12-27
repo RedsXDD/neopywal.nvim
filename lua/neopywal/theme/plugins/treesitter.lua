@@ -26,7 +26,7 @@ function M.get()
         --: }}}
         --: Literals {{{
         ["@string"] = { link = "String" }, -- For strings.
-        ["@string.documentation"] = { fg = U.blend(C.color1, C.color3, 0.5) }, -- For strings documenting code (e.g. Python docstrings).
+        ["@string.documentation"] = { fg = C.base16.base09 }, -- For strings documenting code (e.g. Python docstrings).
         ["@string.regexp"] = { link = "Type" }, -- For regexes.
         ["@string.escape"] = { fg = C.color5 }, -- For escape characters within a string.
         ["@string.special"] = { link = "Special" }, -- other special strings (e.g. dates)
@@ -158,8 +158,8 @@ function M.get()
         ["@property.class.css"] = { fg = C.color3 },
         ["@type.css"] = { fg = C.color5 },
         ["@type.tag.css"] = { fg = C.color5 },
-        ["@string.plain.css"] = { fg = U.blend(C.color1, C.color3, 0.5) },
-        ["@number.css"] = { fg = U.blend(C.color1, C.color3, 0.5) },
+        ["@string.plain.css"] = { fg = C.base16.base09 },
+        ["@number.css"] = { fg = C.base16.base09 },
         --: }}}
         --: Toml {{{
         ["@property.toml"] = { fg = C.color4 }, -- Differentiates between string and properties

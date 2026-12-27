@@ -55,7 +55,7 @@ function M.get()
         Strikethrough = { styles = { "strikethrough" } }, -- (preferred) any strikethrough text
 
         -- Misc:
-        Ignore = { fg = C.color8 }, -- (preferred) left blank, hidden |hl-Ignore|
+        Ignore = { fg = C.comment }, -- (preferred) left blank, hidden |hl-Ignore|
         Error = { fg = C.error }, -- (preferred) any erroneous construct
         Todo = { fg = C.color4, styles = { "bold", "italic" } }, -- (preferred) anything that needs extra attention; mostly the keywords TODO FIXME and XXX
         URLlink = { fg = C.color4, styles = { "italic", "underline" } }, -- (preferred) urls, links and emails

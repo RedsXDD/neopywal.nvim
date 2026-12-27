@@ -1,6 +1,14 @@
 ---@class Neopywal.utils.color
 local M = {}
 
+-- Used, for example, to get a dimmer bg for
+-- LSP diagnostic bubbles, in order for fg to be visible
+-- despite bg and fg using the same base color.
+-- E.g.:
+--  bg = U.blend(C.color2, C.background, U.dim_strength),
+--  fg = C.color2,
+M.dim_strength = 0.2
+
 local day_brightness = 0.3
 local hsluv = require("neopywal.utils.hsluv")
 

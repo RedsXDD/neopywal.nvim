@@ -4,8 +4,7 @@ local M = {}
 function M.get()
     ---@type Neopywal.lib.config.options.plugins.pounce
     local pounce = O.plugins.pounce or {}
-    local bg = O.transparent_background and C.none
-        or U.blend(C.foreground, C.background, 0.2)
+    local bg = O.transparent_background and C.none or C.base16.base02
 
     return {
         PounceMatch = {

@@ -3,7 +3,7 @@ local M = {}
 ---@return NeopywalAlias.basic_module.get
 function M.get()
     return {
-        DashboardShortCut = { fg = U.blend(C.color1, C.color3, 0.5) },
+        DashboardShortCut = { fg = C.base16.base09 },
         DashboardHeader = { fg = C.color4, styles = { "bold" } },
         DashboardCenter = { fg = C.color6, styles = { "bold" } },
         DashboardFooter = { fg = C.color5, styles = { "bold" } },

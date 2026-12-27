@@ -24,7 +24,7 @@ function M.get()
         highlights["RainbowYellow"] = { fg = C.color3, blend = 0 }
         highlights["RainbowBlue"] = { fg = C.color4, blend = 0 }
         highlights["RainbowOrange"] =
-            { fg = U.blend(C.color1, C.color3, 0.5), blend = 0 }
+            { fg = C.base16.base09, blend = 0 }
         highlights["RainbowGreen"] = { fg = C.color2, blend = 0 }
         highlights["RainbowViolet"] = { fg = C.color5, blend = 0 }
         highlights["RainbowCyan"] = { fg = C.color6, blend = 0 }

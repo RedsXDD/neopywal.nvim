@@ -5,7 +5,7 @@ function M.get()
     ---@type Neopywal.lib.config.options.plugins.hop
     local hop = O.plugins.hop or {}
     local bg = O.transparent_background and C.none
-        or U.blend(C.foreground, C.background, 0.2)
+        or C.base16.base02
 
     return {
         HopNextKey = { bg = bg, fg = C.color5, styles = hop.style or {} },

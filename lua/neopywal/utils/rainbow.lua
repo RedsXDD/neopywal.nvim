@@ -7,7 +7,7 @@ function M.get()
 
     return {
         C.color1,
-        U.blend(C.color1, C.color3, 0.5),
+        C.base16.base09,
         C.color3,
         C.color2,
         C.color6,

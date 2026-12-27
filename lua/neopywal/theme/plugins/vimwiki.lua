@@ -21,7 +21,7 @@ function M.get()
         Vimwikibpurple = { bg = C.color5 },
         Vimwikidefault = { bg = C.color3 },
         Vimwikibgreen = { bg = C.color2 },
-        Vimwikiborange = { bg = U.blend(C.color1, C.color3, 0.5) },
+        Vimwikiborange = { bg = C.base16.base09 },
         Vimwikibgray = { bg = C.color8 },
         Vimwikibblue = { bg = C.color4 },
         Vimwikibred = { bg = C.color1 },
@@ -32,7 +32,7 @@ function M.get()
         Vimwikiyellow = { fg = C.color3 },
         Vimwikired = { fg = C.color1 },
         Vimwikipurple = { fg = C.color5 },
-        Vimwikiorange = { fg = U.blend(C.color1, C.color3, 0.5) },
+        Vimwikiorange = { fg = C.base16.base09 },
         Vimwikiblue = { fg = C.color4 },
     }
 end

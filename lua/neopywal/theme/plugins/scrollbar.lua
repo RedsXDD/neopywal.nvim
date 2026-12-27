@@ -13,10 +13,10 @@ function M.get()
         ScrollbarInfoHandle = { bg = bg, fg = C.info },
         ScrollbarMisc = { fg = C.color5 },
         ScrollbarMiscHandle = { bg = bg, fg = C.color5 },
-        ScrollbarSearch = { fg = U.blend(C.color1, C.color3, 0.5) },
+        ScrollbarSearch = { fg = C.base16.base09 },
         ScrollbarSearchHandle = {
             bg = bg,
-            fg = U.blend(C.color1, C.color3, 0.5),
+            fg = C.base16.base09,
         },
         ScrollbarWarn = { fg = C.warn },
         ScrollbarWarnHandle = { bg = bg, fg = C.warn },

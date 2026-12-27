@@ -11,7 +11,7 @@ function M.get()
 
     return vim.tbl_deep_extend("force", saga_kinds, lsp_kinds, {
         -- General.
-        SagaBeacon = { bg = U.blend(C.color4, C.background, 0.2) },
+        SagaBeacon = { bg = U.blend(C.color4, C.background, U.dim_strength) },
         RenameNormal = { fg = C.foreground },
         SagaActionTitle = {
             bg = C.color6,

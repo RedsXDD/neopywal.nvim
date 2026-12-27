@@ -6,15 +6,15 @@ function M.get()
     local fg = O.transparent_background and C.color4 or C.background
 
     local secondary_bg = O.transparent_background and C.none
-        or U.blend(C.color1, C.color3, 0.5)
+        or C.base16.base09
     local secondary_fg = O.transparent_background
-            and U.blend(C.color1, C.color3, 0.5)
+            and C.base16.base09
         or C.background
 
     local muted_bg = O.transparent_background and C.none
-        or U.blend(C.background, C.foreground, 0.7)
+        or C.base16.base02
     local muted_fg = O.transparent_background
-            and U.blend(C.background, C.foreground, 0.7)
+            and C.base16.base02
         or C.background
 
     return {
@@ -49,7 +49,7 @@ function M.get()
         MasonMutedBlock = { bg = muted_bg, fg = muted_fg },
         MasonMutedBlockBold = {
             bg = O.transparent_background and C.none
-                or U.blend(C.background, C.foreground, 0.7),
+                or C.base16.base02,
             fg = C.background,
             styles = { "bold" },
         },

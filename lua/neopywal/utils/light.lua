@@ -48,7 +48,7 @@ function M.convert_dark2light_theme(dark_theme)
         color10 = M.setup_green(dark.color10),
     }
 
-    -- Improve the color's readability
+    -- Improve the color's readability (well, not always ...).
     for i = 0, 15 do
         local darken_f = 15
         local lighten_f = 50

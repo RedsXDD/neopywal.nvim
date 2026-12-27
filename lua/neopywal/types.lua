@@ -108,6 +108,9 @@
 ---| "color15"
 ---| "dim_bg"
 ---| "comment"
+---| "lualine_b"
+---| "lualine_c"
+---| "statusline"
 ---| "cursorline"
 ---| "directory"
 ---| "diff_added"
@@ -176,6 +179,7 @@
 ---@field color15 string
 
 ---@class Neopywal.palette
+---@field base16 Neopywal.base16_palette
 ---@field none string
 ---@field background string
 ---@field foreground string
@@ -198,6 +202,9 @@
 ---@field color15 string
 ---@field dim_bg string
 ---@field comment string
+---@field lualine_b string
+---@field lualine_c string
+---@field statusline string
 ---@field cursorline string
 ---@field directory string
 ---@field diff_added string

@@ -10,7 +10,7 @@ function M.get()
         MiniTablineModifiedCurrent = {
             bg = O.transparent_background and U.lighten(C.background, 20)
                 or C.background,
-            fg = U.blend(C.color1, C.color3, 0.5),
+            fg = C.base16.base09,
             styles = { "bold", "italic" },
         },
         MiniTablineModifiedVisible = { link = "MiniTablineVisible" },

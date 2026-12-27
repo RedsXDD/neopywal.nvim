@@ -49,7 +49,7 @@ function M.get()
             styles = { "bold" },
         },
         NeogitDiffAdd = {
-            bg = U.blend(C.diff_added, C.background, 0.2),
+            bg = U.blend(C.diff_added, C.background, U.dim_strength),
             fg = C.diff_added,
             styles = { "bold" },
         },
@@ -64,7 +64,7 @@ function M.get()
             styles = { "bold" },
         },
         NeogitDiffDelete = {
-            bg = U.blend(C.diff_removed, C.background, 0.2),
+            bg = U.blend(C.diff_removed, C.background, U.dim_strength),
             fg = C.diff_removed,
             styles = { "bold" },
         },
@@ -79,7 +79,7 @@ function M.get()
         NeogitGraphCyan = { fg = C.color6 },
         NeogitGraphGray = { fg = C.color8 },
         NeogitGraphGreen = { fg = C.color2 },
-        NeogitGraphOrange = { fg = U.blend(C.color1, C.color3, 0.5) },
+        NeogitGraphOrange = { fg = C.base16.base09 },
         NeogitGraphPurple = { fg = C.color5 },
         NeogitGraphRed = { fg = C.color1 },
         NeogitGraphWhite = { fg = C.foreground },
@@ -89,7 +89,7 @@ function M.get()
         NeogitGraphBoldGray = { fg = C.color8, styles = { "bold" } },
         NeogitGraphBoldGreen = { fg = C.color2, styles = { "bold" } },
         NeogitGraphBoldOrange = {
-            fg = U.blend(C.color1, C.color3, 0.5),
+            fg = C.base16.base09,
             styles = { "bold" },
         },
         NeogitGraphBoldPurple = { fg = C.color5, styles = { "bold" } },
@@ -99,7 +99,7 @@ function M.get()
 
         -- Hunk.
         NeogitHunkHeader = {
-            bg = U.blend(C.color4, C.background, 0.2),
+            bg = U.blend(C.color4, C.background, U.dim_strength),
             fg = C.color4,
             styles = { "bold" },
         },
@@ -110,7 +110,7 @@ function M.get()
         },
         NeogitHunkHeaderHighlight = { link = "NeogitHunkHeader" },
         NeogitHunkMergeHeader = {
-            bg = U.blend(C.color2, C.background, 0.2),
+            bg = U.blend(C.color2, C.background, U.dim_strength),
             fg = C.color2,
             styles = { "bold" },
         },

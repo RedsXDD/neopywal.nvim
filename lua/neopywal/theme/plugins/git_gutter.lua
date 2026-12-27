@@ -6,7 +6,7 @@ function M.get()
         GitGutterAdd = { fg = C.diff_added },
         GitGutterChange = { fg = C.diff_changed },
         GitGutterDelete = { fg = C.diff_removed },
-        GitGutterChangeDelete = { fg = U.blend(C.color1, C.color3, 0.5) },
+        GitGutterChangeDelete = { fg = C.base16.base09 },
     }
 end
 

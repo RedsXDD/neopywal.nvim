@@ -6,15 +6,15 @@ function M.get()
     local illuminate = O.plugins.illuminate or {}
     return {
         IlluminatedWordText = {
-            bg = U.blend(C.foreground, C.background, 0.2),
+            bg = C.base16.base02,
             styles = illuminate.style or {},
         },
         IlluminatedWordRead = {
-            bg = U.blend(C.foreground, C.background, 0.2),
+            bg = C.base16.base02,
             styles = illuminate.style or {},
         },
         IlluminatedWordWrite = {
-            bg = U.blend(C.foreground, C.background, 0.2),
+            bg = C.base16.base02,
             styles = vim.tbl_deep_extend(
                 "keep",
                 illuminate.lsp and { "standout" } or {},

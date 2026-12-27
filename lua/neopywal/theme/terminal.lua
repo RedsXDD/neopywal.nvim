@@ -14,7 +14,7 @@ function M.get()
         terminal_color_8 = C.color8,
         terminal_color_9 = C.color9,
         terminal_color_10 = C.color10,
-        terminal_color_11 = U.blend(C.color1, C.color3, 0.5),
+        terminal_color_11 = C.base16.base09,
         terminal_color_12 = C.color12,
         terminal_color_13 = C.color13,
         terminal_color_14 = C.color14,

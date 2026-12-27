@@ -6,7 +6,7 @@ function M.get()
         TSRainbowRed = { fg = C.color1 },
         TSRainbowYellow = { fg = C.color3 },
         TSRainbowBlue = { fg = C.color4 },
-        TSRainbowOrange = { fg = U.blend(C.color1, C.color3, 0.5) },
+        TSRainbowOrange = { fg = C.base16.base09 },
         TSRainbowGreen = { fg = C.color2 },
         TSRainbowViolet = { fg = C.color5 },
         TSRainbowCyan = { fg = C.color6 },

@@ -539,10 +539,10 @@ neopywal_feline.setup({
     },
     sett = {
         text = C.foreground,
-        bkg = U.blend(C.color8, C.background, 0.3),
-        diffs = U.blend(C.color8, C.background, 0.5),
+        bkg = C.lualine_c,
+        diffs = C.lualine_b,
         extras = C.foreground,
-        curr_file = U.blend(C.color8, C.background, 0.5),
+        curr_file = C.lualine_b,
         curr_dir = C.color4,
         show_modified = false, -- Show if the file has been modified.
 
@@ -1860,7 +1860,7 @@ require("neopywal").setup({
                 local U = require("neopywal.utils.color")
 
                 -- `0.5` would match the color used on lualine's "b" section.
-                return U.blend(C.color8, C.background, 0.3)
+                return C.lualine_c
             end
         }
     }

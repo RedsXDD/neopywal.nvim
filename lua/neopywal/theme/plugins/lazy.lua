@@ -11,12 +11,12 @@ function M.get()
         LazyDimmed = { link = (O.dim_inactive and "NormalNC" or "Conceal") },
         LazyCommit = { fg = C.identifier },
         LazyH1 = {
-            bg = U.blend(C.background, C.foreground, 0.7),
+            bg = C.base16.base02,
             styles = { "bold" },
         }, -- Non-selected buttons.
         LazyH2 = { styles = { "bold" } },
         LazyButton = {
-            bg = U.blend(C.background, C.foreground, 0.9),
+            bg = C.base16.base01,
             styles = { "bold" },
         }, -- Selected buttons.
         LazyReasonRuntime = { fg = C.macro },

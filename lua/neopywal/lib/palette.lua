@@ -274,6 +274,7 @@ function M.get(theme_style, minimal_palette, extra_colors)
     extra_colors = extra_colors or {}
     ---@diagnostic disable-next-line: cast-local-type
     if type(extra_colors) == "function" then extra_colors = extra_colors(C) end
+    local U = require("neopywal.utils.color")
 
     -- Import from require("neopywal").setup({ custom_colors = {} })
     local custom_colors = M.options.custom_colors
@@ -331,12 +332,70 @@ function M.get(theme_style, minimal_palette, extra_colors)
         end)()
     )
 
-    local U = require("neopywal.utils.color")
+    --[[
+        NOTE:
+            base00 = blend_f(< 0 | 0) = 1
+            base01 = blend_f(1)       = 0.9286
+            base02 = blend_f(2)       = 0.78575714285714
+            base03 = blend_f(3)       = 0.64291428571428
+            base04 = blend_f(5)       = 0.50007142857142
+            base05 = blend_f(6)       = 0.35722857142856
+            base06 = blend_f(7)       = 0.2143857142857
+            base07 = blend_f(7)       = 0.07154285714284
+                     blend_f(> 7)     = 0
+    ]]
+    ---@return number
+    ---@param factor number
+    local function blend_f(factor)
+        if factor <= 0 then return 1 end
+        if factor >= 7 then return 0 end
+        factor = factor - 1
+
+        -- Original fg target mixture from grey-650 on colloid.scss wallust template.
+        local x0 = 0.0714
+
+        -- Roughly the average blend step needed to go from one color
+        -- from base16 to the next, considering the start is base00 and the end is base07
+        -- and considering each "next" color is precisely the same 'blend delta diff' away
+        -- from the previous color.
+        local avg_delta = 0.14284285714286
+        return (1 - (x0 + factor * avg_delta))
+    end
+
+    --[[
+        NOTE:
+            Internal colors only, the comments for each base16 color
+            may not match the reality of the actual
+            color variables used by Neopywal.nvim.
+    ]]
+    ---@class Neopywal.base16_palette
+    local base16 = {
+        base00 = U.blend(C.background, C.foreground, blend_f(0)), -- bg.
+        base01 = U.blend(C.background, C.foreground, blend_f(1)), -- statusline.
+        base02 = U.blend(C.background, C.foreground, blend_f(2)), -- selection bg.
+        base03 = U.blend(C.background, C.foreground, blend_f(3)), -- comment.
+        base04 = U.blend(C.background, C.foreground, blend_f(4)), -- dark fg.
+        base05 = U.blend(C.background, C.foreground, blend_f(5)), -- fg (as per base16 spec, not actually Neopywal's fg).
+        base06 = U.blend(C.background, C.foreground, blend_f(6)), -- cursor / color7 / light fg (generally unused in base16 spec).
+        base07 = C.foreground, -- color15 / light bg (generally unused in base16 spec).
+        base08 = C.color1, -- red.
+        base09 = U.blend(C.color1, C.color3, 0.5), -- orange.
+        base0A = C.color3, -- yellow.
+        base0B = C.color2, -- green.
+        base0C = C.color6, -- cyan.
+        base0D = C.color4, -- blue.
+        base0E = C.color5, -- pink.
+        base0F = U.blacken(U.blend(C.color5, C.color4, 0.5), 0.15), -- ("deprecated" / grey as per base16 spec, used `purple`, could've tried `brown`).
+    }
+
     local extra_palette = {
         -- Misc:
         dim_bg = U.darken(C.background, 5),
-        comment = C.color8,
-        cursorline = U.blend(C.background, C.foreground, 0.9),
+        comment = base16.base03,
+        lualine_b = U.blend(C.color8, C.background, 0.5),
+        lualine_c = U.blend(C.color8, C.background, 0.3),
+        statusline = U.blend(C.color8, C.background, 0.3),
+        cursorline = base16.base01,
         directory = C.color4,
 
         -- Diffs:
@@ -350,7 +409,7 @@ function M.get(theme_style, minimal_palette, extra_colors)
         hint = C.color6,
         info = C.foreground,
         unnecessary = C.color8,
-        warn = U.blend(C.color1, C.color3, 0.5),
+        warn = base16.base09,
         ok = C.color2,
         inlay_hints = C.color8,
 
@@ -362,7 +421,7 @@ function M.get(theme_style, minimal_palette, extra_colors)
         number = C.color5, -- a number constant: 234, 0xff.
         boolean = C.color5, -- a boolean constant: TRUE, FALSE.
         float = C.color5, -- a floating point constant: 2.3e10.
-        identifier = U.blend(C.color1, C.color3, 0.5), -- (preferred) any variable name.
+        identifier = base16.base09, -- (preferred) any variable name.
         func = C.color2, -- function name (also: methods for classes).
 
         -- Statements:
@@ -391,17 +450,25 @@ function M.get(theme_style, minimal_palette, extra_colors)
         -- Special:
         special = C.color5, -- (preferred) any special symbol.
         specialchar = C.color5, -- special character in a constant.
-        tag = U.blend(C.color1, C.color3, 0.5), -- you can use CTRL-] on this.
+        tag = base16.base09, -- you can use CTRL-] on this.
         delimiter = C.foreground, -- character that needs attention.
         specialcomment = C.color8, -- special things inside a comment.
     }
 
-    return vim.tbl_deep_extend(
+    local ret = vim.tbl_deep_extend(
         "keep",
         extra_colors --[[@as table]],
         extra_palette,
         C --[[@as Neopywal.minimal_palette]]
     ) --[[@as Neopywal.palette]]
+
+    setmetatable(ret, {
+        __index = function(_, k)
+            if k == "base16" then return base16 end
+        end,
+    })
+
+    return ret
 end
 
 setmetatable(M, {

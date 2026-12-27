@@ -5,7 +5,7 @@ function M.get()
     return {
         -- General:
         DiffviewPrimary = { fg = C.color4 },
-        DiffviewSecondary = { fg = U.blend(C.color1, C.color3, 0.5) },
+        DiffviewSecondary = { fg = C.base16.base09 },
         DiffviewDim1 = { fg = C.comment },
 
         -- Diff:

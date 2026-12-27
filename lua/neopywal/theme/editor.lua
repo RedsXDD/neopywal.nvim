@@ -117,7 +117,7 @@ function M.get()
         -- Search:
         Search = { bg = C.color2, fg = C.background, styles = { "bold" } }, -- Last search pattern highlighting (see 'hlsearch').  Also used for similar items that need to stand out.
         IncSearch = {
-            bg = U.blend(C.color1, C.color3, 0.5),
+            bg = C.base16.base09,
             fg = C.background,
             styles = { "bold" },
         }, -- 'incsearch' highlighting; also used for the text replaced with ":s///c"
@@ -134,10 +134,10 @@ function M.get()
                 or C.dim_bg,
         }, -- Popup menu: normal item.
         PmenuSel = {
-            bg = U.blend(C.background, C.foreground, 0.75),
+            bg = C.base16.base02,
             styles = { "bold", "italic" },
         }, -- Popup menu: selected item.
-        PmenuSbar = { bg = U.blend(C.background, C.foreground, 0.95) }, -- Popup menu: scrollbar.
+        PmenuSbar = { bg = C.statusline }, -- Popup menu: scrollbar.
         PmenuThumb = { link = "PmenuSel" }, -- Popup menu: Thumb of the scrollbar.
 
         -- Spell:
@@ -148,8 +148,7 @@ function M.get()
 
         -- Statusline:
         StatusLine = {
-            bg = O.transparent_background and C.none
-                or U.blend(C.color8, C.background, 0.3),
+            bg = O.transparent_background and C.none or C.statusline,
             fg = C.foreground,
         }, -- status line of current window.
         StatusLineNC = { link = "StatusLine" }, -- status lines of not-current windows Note: if this is equal to "StatusLine" Vim will use "^^^" in the status line of the current window.
@@ -164,8 +163,7 @@ function M.get()
         }, -- tab pages line, not active tab page label.
         TabLineFill = { link = "TabLine" }, -- tab pages line, where there are no labels.
         TabLineSel = {
-            bg = O.transparent_background and U.lighten(C.background, 20)
-                or C.background,
+            bg = O.transparent_background and C.base16.base02 or C.background,
             fg = C.color2,
             styles = { "bold" },
         }, -- tab pages line, active tab page label.

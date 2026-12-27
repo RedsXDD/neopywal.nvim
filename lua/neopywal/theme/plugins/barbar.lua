@@ -7,7 +7,7 @@ function M.get()
         or U.darken(C.dim_bg, 4)
     local unselected_bg = O.transparent_background and C.none or C.dim_bg
     local selected_bg = O.transparent_background and C.none or C.background
-    -- local alternate_bg = O.transparent_background and C.none or U.blend(C.background, C.foreground, 0.9)
+    -- local alternate_bg = O.transparent_background and C.none or C.base16.base01
 
     return {
         BufferScrollArrow = {

@@ -96,7 +96,7 @@ function M.get()
         ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_b
         airline_b = {
             C.foreground,
-            U.blend(C.color8, C.background, 0.5),
+            C.lualine_b,
             15,
             8,
             styles.b,
@@ -104,7 +104,7 @@ function M.get()
         ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_c
         airline_c = {
             C.foreground,
-            U.blend(C.color8, C.background, 0.3),
+            C.lualine_c,
             15,
             0,
             styles.c,
@@ -112,7 +112,7 @@ function M.get()
         ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_x
         airline_x = {
             C.foreground,
-            U.blend(C.color8, C.background, 0.3),
+            C.lualine_c,
             15,
             0,
             styles.x,
@@ -120,7 +120,7 @@ function M.get()
         ---@class Neopywal.theme.plugins.airline.get.ret.normal.airline_y
         airline_y = {
             C.foreground,
-            U.blend(C.color8, C.background, 0.5),
+            C.lualine_b,
             15,
             8,
             styles.y,

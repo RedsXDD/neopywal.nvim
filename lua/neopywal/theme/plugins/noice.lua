@@ -27,7 +27,7 @@ function M.get()
         NoiceCmdlineIcon = { fg = C.color2 },
         NoiceCmdlinePopupBorderCmdline = { link = "NoiceCmdlineIcon" },
 
-        NoiceCmdlineIconSearch = { fg = U.blend(C.color1, C.color3, 0.5) },
+        NoiceCmdlineIconSearch = { fg = C.base16.base09 },
         NoiceCmdlinePopupBorderSearch = { link = "NoiceCmdlineIconSearch" },
 
         NoiceCmdlineIconHelp = { fg = C.color3 },

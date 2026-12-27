@@ -6,7 +6,7 @@ function M.get()
         GitSignsAdd = { fg = C.diff_added },
         GitSignsChange = { fg = C.diff_changed },
         GitSignsDelete = { fg = C.diff_removed },
-        GitSignsChangedelete = { fg = U.blend(C.color1, C.color3, 0.5) },
+        GitSignsChangedelete = { fg = C.base16.base09 },
         GitSignsUntracked = { fg = C.diff_untracked },
         GitSignsAddLn = { link = "GitSignsAdd" },
         GitSignsChangeLn = { link = "GitSignsChange" },

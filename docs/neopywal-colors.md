@@ -168,14 +168,59 @@ It is important to take note of two things however:
     color14 = C.color14,       -- Bright cyan.
     color15 = C.color15,       -- Bright white.
 
+    -- Neopywal also does support it's own internal base16 color spec.
+    -- The following colors are a internal table meta method from the main "C palette" table.
+    -- You cannot modify these colors directly through the `custom_colors` option,
+    -- but you can access them with C.base16.base00 -> C.base16.base0F.
+    -- All of these are mainly used to achieve better colorscheme consistency across the Neopywal.nvim code base.
+
+    --[[
+        NOTE:
+            Internal colors only, the comments for each base16 color
+            may not match the reality of the actual
+            color variables used by Neopywal.nvim.
+
+        NOTE:
+            base00 = blend_f(< 0 | 0) = 1
+            base01 = blend_f(1)       = 0.9286
+            base02 = blend_f(2)       = 0.78575714285714
+            base03 = blend_f(3)       = 0.64291428571428
+            base04 = blend_f(5)       = 0.50007142857142
+            base05 = blend_f(6)       = 0.35722857142856
+            base06 = blend_f(7)       = 0.2143857142857
+            base07 = blend_f(7)       = 0.07154285714284
+                     blend_f(> 7)     = 0
+    ]]
+    base16 = {
+        base00 = U.blend(C.background, C.foreground, blend_f(0)), -- bg.
+        base01 = U.blend(C.background, C.foreground, blend_f(1)), -- statusline.
+        base02 = U.blend(C.background, C.foreground, blend_f(2)), -- selection bg.
+        base03 = U.blend(C.background, C.foreground, blend_f(3)), -- comment.
+        base04 = U.blend(C.background, C.foreground, blend_f(4)), -- dark fg.
+        base05 = U.blend(C.background, C.foreground, blend_f(5)), -- fg (as per base16 spec, not actually Neopywal's fg).
+        base06 = U.blend(C.background, C.foreground, blend_f(6)), -- cursor / color7 / light fg (generally unused in base16 spec).
+        base07 = C.foreground, -- color15 / light bg (generally unused in base16 spec).
+        base08 = C.color1, -- red.
+        base09 = U.blend(C.color1, C.color3, 0.5), -- orange.
+        base0A = C.color3, -- yellow.
+        base0B = C.color2, -- green.
+        base0C = C.color6, -- cyan.
+        base0D = C.color4, -- blue.
+        base0E = C.color5, -- pink.
+        base0F = U.blacken(U.blend(C.color5, C.color4, 0.5), 0.15), -- ("deprecated" / grey as per base16 spec, used `purple`, could've tried `brown`).
+    }
+
     -- The following variables are just some misc color variables that are used within Neopywal's source code to
     -- make the colorscheme more consistent, you can edit them on the `custom_colors` option if you want or
     -- you can just export them as they are with the `get_colors()` function for personal use.
 
     -- Misc:
     dim_bg = U.darken(C.background, 5),
-    comment = C.color8,
-    cursorline = U.blend(C.background, C.foreground, 0.9),
+    comment = base16.base03,
+    lualine_b = U.blend(C.color8, C.background, 0.5),
+    lualine_c = U.blend(C.color8, C.background, 0.3),
+    statusline = U.blend(C.color8, C.background, 0.3),
+    cursorline = base16.base01,
     directory = C.color4,
 
     -- Diffs:
@@ -189,49 +234,49 @@ It is important to take note of two things however:
     hint = C.color6,
     info = C.foreground,
     unnecessary = C.color8,
-    warn = U.blend(C.color1, C.color3, 0.5),
+    warn = base16.base09,
     ok = C.color2,
     inlay_hints = C.color8,
 
     -- Variable types:
     variable = C.color4, -- (preferred) any variable.
-    constant = C.color3, -- (preferred) any constant
-    string = C.foreground, -- a string constant: "this is a string"
-    character = C.color3, -- a character constant: 'c', '\n'
-    number = C.color5, -- a number constant: 234, 0xff
-    boolean = C.color5, -- a boolean constant: TRUE, FALSE
-    float = C.color5, -- a floating point constant: 2.3e10
-    identifier = U.blend(C.color1, C.color3, 0.5), -- (preferred) any variable name
-    func = C.color2, -- function name (also: methods for classes)
+    constant = C.color3, -- (preferred) any constant.
+    string = C.foreground, -- a string constant: "this is a string".
+    character = C.color3, -- a character constant: 'c', '\n'.
+    number = C.color5, -- a number constant: 234, 0xff.
+    boolean = C.color5, -- a boolean constant: TRUE, FALSE.
+    float = C.color5, -- a floating point constant: 2.3e10.
+    identifier = base16.base09, -- (preferred) any variable name.
+    func = C.color2, -- function name (also: methods for classes).
 
     -- Statements:
-    statement = C.color1, -- (preferred) any statement
+    statement = C.color1, -- (preferred) any statement.
     conditional = C.color1, -- if, then, else, endif, switch, etc.
     loop = C.color1, -- for, do, while, etc.
     label = C.color1, -- case, default, etc.
-    exception = C.color1, -- try, catch, throw
+    exception = C.color1, -- try, catch, throw.
     operator = C.color1, -- "sizeof", "+", "*", etc.
-    keyword = C.color1, -- any other keyword
+    keyword = C.color1, -- any other keyword.
     debug = C.color3, -- debugging statements.
 
     -- Preprocessors:
-    preproc = C.color5, -- (preferred) generic Preprocessor
-    include = C.color5, -- preprocessor #include
-    define = C.color5, -- preprocessor #define
-    macro = C.color5, -- same as Define
+    preproc = C.color5, -- (preferred) generic Preprocessor.
+    include = C.color5, -- preprocessor #include.
+    define = C.color5, -- preprocessor #define.
+    macro = C.color5, -- same as Define.
     precondit = C.color5, -- preprocessor #if, #else, #endif, etc.
 
     -- Type definitions:
     type = C.color6, -- (preferred) int, long, char, etc.
     structure = C.color6, -- struct, union, enum, etc.
     storageclass = C.color6, -- static, register, volatile, etc.
-    typedef = C.color6, -- A typedef
+    typedef = C.color6, -- A typedef.
 
     -- Special:
-    special = C.color5, -- (preferred) any special symbol
-    specialchar = C.color5, -- special character in a constant
-    tag = U.blend(C.color1, C.color3, 0.5), -- you can use CTRL-] on this
-    delimiter = C.foreground, -- character that needs attention
-    specialcomment = C.color8, -- special things inside a comment
+    special = C.color5, -- (preferred) any special symbol.
+    specialchar = C.color5, -- special character in a constant.
+    tag = base16.base09, -- you can use CTRL-] on this.
+    delimiter = C.foreground, -- character that needs attention.
+    specialcomment = C.color8, -- special things inside a comment.
 }
 ```
