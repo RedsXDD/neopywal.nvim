@@ -3,6 +3,7 @@
 
 ---@diagnostic disable: undefined-global, undefined-field
 vim.g.neopywal_debug = true
+local theme_style = "light"
 local Neopywal = require("neopywal")
 local Config = require("neopywal.lib.config")
 local Palette = require("neopywal.lib.palette")
@@ -37,12 +38,13 @@ end
 
 ---@return function
 ---@param plug string
----@param theme_style "dark" | "light"
-local function define_test(theme_style, plug)
+local function define_test(plug)
+    local style = "strikethrough"
     return it(
         string.format(
-            '"%s" is properly exported from neopywal.setup() on %s theme variant',
+            '"%s" respects O.no_%s on %s theme variant',
             plug,
+            style,
             theme_style
         ),
         function()
@@ -50,20 +52,11 @@ local function define_test(theme_style, plug)
             _G.C = Palette.get(theme_style)
             _G.O = Config.options
             _G.U = Utils
+            O["no_" .. style] = true
 
             local p = require("neopywal.theme.plugins." .. plug)
             local hls = p.get()
-            for _, properties in pairs(hls) do
-                if properties.styles then
-                    for _, style in pairs(properties.styles) do
-                        properties[style] = true
-                        if O["no_" .. style] then properties[style] = false end
-                    end
-                    properties.styles = nil
-                end
-            end
-
-            Neopywal.setup({
+            local opts = {
                 use_palette = "catppuccin-mocha",
                 no_italic = false,
                 no_bold = false,
@@ -72,21 +65,24 @@ local function define_test(theme_style, plug)
                 no_strikethrough = false,
                 default_plugins = false,
                 plugins = { [tostring(plug)] = true },
-            })
+            }
+            opts["no_" .. style] = true
+            Neopywal.setup(opts)
             vim.cmd.colorscheme("neopywal-" .. theme_style)
 
-            for group, properties in pairs(hls) do
-                local current_hl_def =
+            for group, _ in pairs(hls) do
+                local hl_def =
                     vim.api.nvim_get_hl(0, { name = group, link = false })
 
-                local temp_group = "NeopywalTestTemp_XXXXXXXXXX_" .. group
-                vim.api.nvim_set_hl(0, temp_group, properties)
-
-                local expected_hl_def =
-                    vim.api.nvim_get_hl(0, { name = temp_group, link = false })
-
-                vim.api.nvim_set_hl(0, temp_group, {})
-                assert.same(current_hl_def, expected_hl_def)
+                assert.is_not_true(
+                    hl_def[style],
+                    string.format(
+                        "Group '%s' has %s enabled, but no_%s is true",
+                        group,
+                        style,
+                        style
+                    )
+                )
             end
         end
     )
@@ -99,8 +95,7 @@ describe("plugin", function()
         if plugin ~= "mini" then goto continue end
         local plugins_mini = ps.mini or {}
         for mini_plugin in pairs(plugins_mini) do
-            define_test("dark", "mini." .. tostring(mini_plugin))
-            define_test("light", "mini." .. tostring(mini_plugin))
+            define_test("mini." .. tostring(mini_plugin))
         end
         ::continue::
     end

@@ -3,6 +3,7 @@
 
 ---@diagnostic disable: undefined-global, undefined-field
 vim.g.neopywal_debug = true
+local theme_style = "light"
 local Neopywal = require("neopywal")
 local Config = require("neopywal.lib.config")
 local Palette = require("neopywal.lib.palette")
@@ -37,9 +38,8 @@ end
 
 ---@return function
 ---@param plug string
----@param theme_style "dark" | "light"
-local function define_test(theme_style, plug)
-    local style = "underline"
+local function define_test(plug)
+    local style = "bold"
     return it(
         string.format(
             '"%s" respects O.no_%s on %s theme variant',
@@ -92,9 +92,11 @@ describe("plugin", function()
     before_each(reset)
     local ps = Config.all_plugins_enabled --[[@as table]]
     for plugin in pairs(ps) do
-        if plugin ~= "mini" then
-            define_test("dark", tostring(plugin))
-            define_test("light", tostring(plugin))
+        if plugin ~= "mini" then goto continue end
+        local plugins_mini = ps.mini or {}
+        for mini_plugin in pairs(plugins_mini) do
+            define_test("mini." .. tostring(mini_plugin))
         end
+        ::continue::
     end
 end)
