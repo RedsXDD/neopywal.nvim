@@ -70,10 +70,13 @@ function M.hexToRgb(hex_color)
     )
 
     local r, g, b = string.match(hex_color, pattern)
+    assert(type(r) == "string")
+    assert(type(g) == "string")
+    assert(type(b) == "string")
     return {
-        tonumber(r or "0", 16),
-        tonumber(g or "0", 16),
-        tonumber(b or "0", 16),
+        tonumber(r, 16),
+        tonumber(g, 16),
+        tonumber(b, 16),
     }
 end
 
@@ -232,10 +235,13 @@ local function saturate(color, percentage)
     if not percentage then percentage = 0 end
 
     table.sort(rgb)
+    assert(rgb[1])
+    assert(rgb[2])
+    assert(rgb[3])
     local rgb_intensity = {
-        min = rgb[1] or 0 / 255,
-        mid = rgb[2] or 0 / 255,
-        max = rgb[3] or 0 / 255,
+        min = rgb[1] / 255,
+        mid = rgb[2] / 255,
+        max = rgb[3] / 255,
     }
 
     -- All colors have same intensity, which means the
