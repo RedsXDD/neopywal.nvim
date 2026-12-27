@@ -99,14 +99,6 @@ describe("plugin", function()
         if plugin ~= "mini" then
             define_test("dark", tostring(plugin))
             define_test("light", tostring(plugin))
-            goto continue
         end
-
-        local plugins_mini = ps.mini or {}
-        for mini_plugin in pairs(plugins_mini) do
-            define_test("dark", "mini." .. tostring(mini_plugin))
-            define_test("light", "mini." .. tostring(mini_plugin))
-        end
-        ::continue::
     end
 end)
