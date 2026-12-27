@@ -20,6 +20,12 @@ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN 
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ]]
 local hsluv = {}
+local math_atan2
+if _VERSION <= "Lua 5.2" then
+    math_atan2 = math.atan2 -- Lua 5.1, 5.2, LuaJIT (Native 2-arg function).
+else
+    math_atan2 = math.atan -- Lua 5.3, 5.4 (math.atan was updated to accept 2 args).
+end
 
 hsluv.hexChars = "0123456789abcdef"
 
@@ -184,8 +190,7 @@ hsluv.luv_to_lch = function(tuple)
     if C < 0.00000001 then
         H = 0
     else
-        math.atan2 = math.atan2 or math.atan
-        H = math.atan2(V, U) * 180.0 / 3.1415926535897932
+        H = math_atan2(V, U) * 180.0 / 3.1415926535897932
         if H < 0 then H = 360 + H end
     end
     return { L, C, H }
