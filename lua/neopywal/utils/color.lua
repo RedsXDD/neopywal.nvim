@@ -300,10 +300,37 @@ end
 ---@return string
 ---@param color? string
 ---@param percentage? number
-function M.saturate(color, percentage)
+function M.rgb_saturate(color, percentage)
+    if not color then return "" end
     if not percentage then percentage = 0 end
     return percentage > 0 and saturate(color, percentage)
         or desaturate(color, math.abs(percentage))
 end
+
+---@return string
+---@param color? string
+---@param percentage? number
+function M.hsluv_saturate(color, percentage)
+    if not color then return "" end
+    if not percentage then percentage = 0 end
+    local hsl = hsluv.hex_to_hsluv(color)
+    hsl[2] = hsl[2] * (1 + percentage) % 100
+    return hsluv.hsluv_to_hex(hsl)
+end
+
+---@return boolean
+---@param color string
+function M.is_white(color)
+    local hsl = hsluv.hex_to_hsluv(M.invert(color))
+    local bg_lightness = hsl[3]
+    return bg_lightness < 50
+end
+
+-- NOTE: for backwards compatability.
+setmetatable(M, {
+    __index = function(_, k)
+        if k == "saturate" then return M.rgb_saturate end
+    end,
+})
 
 return M

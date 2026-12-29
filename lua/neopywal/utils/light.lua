@@ -1,23 +1,5 @@
 local M = {}
 local U = require("neopywal.utils.color")
-local hsluv = require("neopywal.utils.hsluv")
-
----@return string
----@param color string
----@param percentage number
-function M.saturate_hsl(color, percentage)
-    local hsl = hsluv.hex_to_hsluv(color)
-    hsl[2] = hsl[2] * (1 + percentage) % 100
-    return hsluv.hsluv_to_hex(hsl)
-end
-
----@return boolean
----@param bg string
-function M.bg_iswhite(bg)
-    local hsl = hsluv.hex_to_hsluv(U.invert(bg))
-    local bg_lightness = hsl[3]
-    return bg_lightness < 50
-end
 
 ---@return string
 ---@param color string
@@ -31,9 +13,9 @@ end
 ---@return string
 ---@param color string
 function M.setup_yellow(color)
-    color = M.saturate_hsl(color, 0.1)
+    color = U.hsluv_saturate(color, 0.1)
     color = U.blacken(color, 0.13)
-    color = M.saturate_hsl(color, -0.1)
+    color = U.hsluv_saturate(color, -0.1)
     return color
 end
 
@@ -70,7 +52,7 @@ function M.convert_dark2light_theme(dark_theme)
     for i = 0, 15 do
         local darken_f = 15
         local lighten_f = 50
-        local is_white = M.bg_iswhite(palette.background)
+        local is_white = U.is_white(palette.background)
         palette["color" .. i] = is_white
                 and U.darken(palette["color" .. i], darken_f)
             or U.lighten(palette["color" .. i], lighten_f)

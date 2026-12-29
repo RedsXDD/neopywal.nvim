@@ -14,8 +14,8 @@ U.lighten(color, factor)
 U.blend(color1, color2, percentage)
 U.brighten(color, percentage)
 U.blacken(color, percentage)
-U.saturate(color, percentage)
 U.invert(color)
+U.rgb_saturate(color, percentage)
 ```
 
 > [!IMPORTANT]
@@ -355,76 +355,6 @@ U.brighten(C.color1, 1)
 
 <!-- panvimdoc-ignore-end -->
 <!-- }}} -->
-<!-- Saturate {{{ -->
-
-### Saturate
-
-The `saturate()` function increases/decreases the saturation of a given color.
-\
-It take two parameters, the first one is the hexadecimal code of color you want to modify, and the second is an number between -1 and 1 that defines how much said color will be saturated/desaturated.
-
-```lua
-local C = require("neopywal").get_colors() -- Using catppuccin-mocha theme.
-local U = require("neopywal.utils.color")
-
-print(C.color4) -- For comparison: "#89B4FA"
-print(U.saturate(C.color4, 0.7)) -- Output: "#FA4B8D"
-print(U.saturate(C.color4, -0.7)) -- Output: "#A1ADC6"
-```
-
-<!-- panvimdoc-ignore-start -->
-
-Here's some visual interpretation for the colors.
-
-<table>
-<tr>
-<td> <b>Normal vs Saturated</b> </td> <td> <b>Hex</b> </td> <td> <b>Color</b> </td>
-</tr>
-
-<!-- control C.color4 {{{ -->
-<tr>
-<td>
-
-```lua
-C.color4
-```
-
-</td>
-<td> Hex: "#89B4FA" </td>
-<td> <img src="../assets/docs/circles/color4.svg" /> </td>
-</tr>
-<!-- }}} -->
-<!-- saturate C.color4 {{{ -->
-<tr>
-<td>
-
-```lua
-U.saturate(C.color4, 0.7)
-```
-
-</td>
-<td> Hex: "#FA4B8D"</td>
-<td> <img src="../assets/docs/circles/saturate_color4_70.svg" /> </td>
-</tr>
-<!-- }}} -->
-<!-- desaturate C.color4 {{{ -->
-<tr>
-<td>
-
-```lua
-U.saturate(C.color4, -0.7)
-```
-
-</td>
-<td> hex: "#A1ADC6"</td>
-<td> <img src="../assets/docs/circles/desaturate_color4_70.svg" /> </td>
-</tr>
-<!-- }}} -->
-
-</table>
-
-<!-- panvimdoc-ignore-end -->
-<!-- }}} -->
 <!-- Invert {{{ -->
 
 ### Invert
@@ -472,6 +402,76 @@ U.invert(C.background)
 </td>
 <td> Hex: "#DCDCD4"</td>
 <td> <img src="../assets/docs/circles/invert_background.svg" /> </td>
+</tr>
+<!-- }}} -->
+
+</table>
+
+<!-- panvimdoc-ignore-end -->
+<!-- }}} -->
+<!-- RGB Saturate {{{ -->
+
+### RGB Saturate
+
+The `rgb_saturate()` function increases/decreases the saturation of a given color, by strictly only manipulating the RGB color space of said color.
+\
+It take two parameters, the first one is the hexadecimal code of color you want to modify, and the second is an number between -1 and 1 that defines how much said color will be saturated/desaturated.
+
+```lua
+local C = require("neopywal").get_colors() -- Using catppuccin-mocha theme.
+local U = require("neopywal.utils.color")
+
+print(C.color4) -- For comparison: "#89B4FA"
+print(U.rgb_saturate(C.color4, 0.7)) -- Output: "#FA4B8D"
+print(U.rgb_saturate(C.color4, -0.7)) -- Output: "#A1ADC6"
+```
+
+<!-- panvimdoc-ignore-start -->
+
+Here's some visual interpretation for the colors.
+
+<table>
+<tr>
+<td> <b>Normal vs Saturated</b> </td> <td> <b>Hex</b> </td> <td> <b>Color</b> </td>
+</tr>
+
+<!-- control C.color4 {{{ -->
+<tr>
+<td>
+
+```lua
+C.color4
+```
+
+</td>
+<td> Hex: "#89B4FA" </td>
+<td> <img src="../assets/docs/circles/color4.svg" /> </td>
+</tr>
+<!-- }}} -->
+<!-- saturate C.color4 {{{ -->
+<tr>
+<td>
+
+```lua
+U.rgb_saturate(C.color4, 0.7)
+```
+
+</td>
+<td> Hex: "#FA4B8D"</td>
+<td> <img src="../assets/docs/circles/saturate_color4_70.svg" /> </td>
+</tr>
+<!-- }}} -->
+<!-- desaturate C.color4 {{{ -->
+<tr>
+<td>
+
+```lua
+U.rgb_saturate(C.color4, -0.7)
+```
+
+</td>
+<td> hex: "#A1ADC6"</td>
+<td> <img src="../assets/docs/circles/desaturate_color4_70.svg" /> </td>
 </tr>
 <!-- }}} -->
 
