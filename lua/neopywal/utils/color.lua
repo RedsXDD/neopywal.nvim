@@ -1,16 +1,26 @@
----@class Neopywal.utils.color
-local M = {}
+---@class Utils.color
+local M = {
+    -- Used, for example, to get a dimmer bg for
+    -- LSP diagnostic bubbles, in order for fg to be visible
+    -- despite bg and fg using the same base color.
+    -- E.g.:
+    --  bg = U.blend(C.color2, C.background, U.dim_strength),
+    --  fg = C.color2,
+    dim_strength = 0.2,
+}
 
--- Used, for example, to get a dimmer bg for
--- LSP diagnostic bubbles, in order for fg to be visible
--- despite bg and fg using the same base color.
--- E.g.:
---  bg = U.blend(C.color2, C.background, U.dim_strength),
---  fg = C.color2,
-M.dim_strength = 0.2
-
-local day_brightness = 0.3
-local hsluv = require("neopywal.utils.hsluv")
+local modpath = ... --[[@as string]]
+local has_hsluv, hsluv =
+    pcall(require, modpath:gsub("[./]init$", ""):match("(.+)%.") .. ".hsluv")
+assert(
+    has_hsluv,
+    string.format(
+        "`%s` requires the library module `hsluv.lua` to be located at the same path as itself, make sure to download it from were you originally got `%s`. Recieved error: %s",
+        modpath,
+        modpath,
+        hsluv
+    )
+)
 
 ---@return number
 ---@param color number
@@ -30,32 +40,6 @@ local function ensureColor(color)
     result = math.floor(result + 0.5)
 
     return result
-end
-
----@return string
----@param hex_color? string The color you want to validate as a valid hexadecimal color.
----@param fallback_color? string A fallback color in case the first parameter color turns out to be invalid.
-function M.validate(hex_color, fallback_color)
-    local C = require("neopywal.lib.palette").get()
-
-    hex_color = hex_color or ""
-    fallback_color = fallback_color or ""
-
-    local hex_chars = "[abcdef0-9][abcdef0-9]"
-    local pattern = "^#("
-        .. hex_chars
-        .. ")("
-        .. hex_chars
-        .. ")("
-        .. hex_chars
-        .. ")$"
-
-    hex_color = hex_color ~= "" and hex_color or fallback_color
-    hex_color = string.lower(hex_color)
-
-    return (string.find(hex_color, pattern) ~= nil and hex_color)
-        or (C[hex_color] ~= nil and C[hex_color])
-        or fallback_color
 end
 
 ---@return { [1]: number?, [2]: number?, [3]: number? }
@@ -229,6 +213,7 @@ end
 ---@param color? string
 function M.invert(color)
     if not color or color == "" then color = "#000000" end
+    local day_brightness = 0.3
     local hsl = hsluv.hex_to_hsluv(color)
     hsl[3] = 100 - hsl[3]
     if hsl[3] < 40 then hsl[3] = hsl[3] + (100 - hsl[3]) * day_brightness end
@@ -334,10 +319,40 @@ function M.is_white(color)
     return bg_lightness < 50
 end
 
--- NOTE: for backwards compatability.
 setmetatable(M, {
     __index = function(_, k)
+        -- NOTE: for backwards compatability.
         if k == "saturate" then return M.rgb_saturate end
+        if k == "validate" then
+            ---@return string
+            ---@param hex_color? string The color you want to validate as a valid hexadecimal color.
+            ---@param fallback_color? string A fallback color in case the first parameter color turns out to be invalid.
+            return function(hex_color, fallback_color)
+                local C = {}
+                local has_C, _C =
+                    pcall(require, modpath:match("^([^%.]+)") .. ".lib.palette")
+                if has_C then C = _C.get() or {} end
+
+                hex_color = hex_color or ""
+                fallback_color = fallback_color or ""
+
+                local hex_chars = "[abcdef0-9][abcdef0-9]"
+                local pattern = "^#("
+                    .. hex_chars
+                    .. ")("
+                    .. hex_chars
+                    .. ")("
+                    .. hex_chars
+                    .. ")$"
+
+                hex_color = hex_color ~= "" and hex_color or fallback_color
+                hex_color = string.lower(hex_color)
+
+                return (string.find(hex_color, pattern) ~= nil and hex_color)
+                    or (C[hex_color] ~= nil and C[hex_color])
+                    or fallback_color
+            end
+        end
     end,
 })
 
