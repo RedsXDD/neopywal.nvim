@@ -10,7 +10,7 @@ local M = {
 }
 
 local modpath = ... --[[@as string]]
-local has_hsluv, hsluv =
+local has_hsluv, _hsluv =
     pcall(require, modpath:gsub("[./]init$", ""):match("(.+)%.") .. ".hsluv")
 assert(
     has_hsluv,
@@ -18,9 +18,10 @@ assert(
         "`%s` requires the library module `hsluv.lua` to be located at the same path as itself, make sure to download it from were you originally got `%s`. Recieved error: %s",
         modpath,
         modpath,
-        hsluv
+        _hsluv
     )
 )
+local hsluv = _hsluv --[[@as Hsluv]]
 
 ---@return number
 ---@param color number
@@ -307,7 +308,7 @@ function M.hsluv_saturate(color, percentage)
     if not color then return "" end
     if not percentage then percentage = 0 end
     local hsl = hsluv.hex_to_hsluv(color)
-    hsl[2] = hsl[2] * (1 + percentage) % 100
+    hsl[2] = hsl[2] --[[@as number]] * (1 + percentage) % 100
     return hsluv.hsluv_to_hex(hsl)
 end
 
